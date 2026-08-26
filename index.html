@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O templo de Rafael Lima Borges — identidade, família, prosperidade, bens e experiências vividas no presente.">
+    <meta name="author" content="Rafael Lima Borges">
+    <meta property="og:title" content="O Meu Templo — Rafael Lima Borges">
+    <meta property="og:description" content="Identidade, família, prosperidade, bens e experiências — a realidade presente de Rafael Lima Borges.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <title>O Meu Templo — Rafael Lima Borges</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛪</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FAF9F6',
+                        'brand-surface': '#FFFFFF',
+                        'brand-primary': '#1E3A8A',
+                        'brand-accent': '#D97706',
+                        'brand-text': '#334155',
+                        'brand-text-light': '#64748B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <nav class="sidebar-nav w-full md:w-64 bg-white border-r border-slate-200 shadow-sm z-20 flex-shrink-0 sticky top-0 md:fixed md:left-0 md:top-0 md:h-screen md:overflow-y-auto md:flex md:flex-col" role="navigation" aria-label="Navegação principal">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-2xl font-serif font-bold text-brand-primary">O Meu Templo</h1>
+            <p class="text-xs text-brand-text-light mt-1">A Minha Realidade Presente</p>
+        </div>
+        <ul class="mobile-nav-scroll flex flex-row md:flex-col overflow-x-auto md:overflow-x-hidden p-2 md:p-0" role="tablist">
+            <li>
+                <button type="button" data-target="view-identidade" class="nav-item active w-full text-left px-6 py-4 text-sm whitespace-nowrap md:whitespace-normal" role="tab" aria-controls="view-identidade" aria-selected="true">
+                    👤 Identidade & Legado
+                </button>
+            </li>
+            <li>
+                <button type="button" data-target="view-relacionamento" class="nav-item w-full text-left px-6 py-4 text-sm whitespace-nowrap md:whitespace-normal" role="tab" aria-controls="view-relacionamento" aria-selected="false">
+                    💍 A Minha Família
+                </button>
+            </li>
+            <li>
+                <button type="button" data-target="view-financas" class="nav-item w-full text-left px-6 py-4 text-sm whitespace-nowrap md:whitespace-normal" role="tab" aria-controls="view-financas" aria-selected="false">
+                    💰 Prosperidade
+                </button>
+            </li>
+            <li>
+                <button type="button" data-target="view-bens" class="nav-item w-full text-left px-6 py-4 text-sm whitespace-nowrap md:whitespace-normal" role="tab" aria-controls="view-bens" aria-selected="false">
+                    🚗 Bens e Conforto
+                </button>
+            </li>
+            <li>
+                <button type="button" data-target="view-experiencias" class="nav-item w-full text-left px-6 py-4 text-sm whitespace-nowrap md:whitespace-normal" role="tab" aria-controls="view-experiencias" aria-selected="false">
+                    ✈️ Experiências
+                </button>
+            </li>
+        </ul>
+        <p class="hidden md:block px-6 py-4 text-[10px] text-slate-400 leading-relaxed border-t border-slate-100 mt-auto">
+            Alt + 1–5 para trocar de secção
+        </p>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-12 w-full md:ml-64 max-w-6xl mx-auto">
+        
+        <header class="mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-6 mb-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm flex-1">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Quem Sou</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-primary mt-1">Rafael Lima Borges</h2>
+                    <p class="text-sm text-brand-text-light mt-2">
+                        Nascido a <strong class="text-brand-text">19 de maio de 1993</strong>
+                        · <span id="profile-age">33 anos</span>
+                        · Signo <strong class="text-brand-text">♉ Touro</strong>
+                        · Regência <strong class="text-brand-text">♀ Vênus</strong>
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="stat-pill bg-amber-50 text-amber-800 border-amber-200">Destino 1 · Liderança</span>
+                        <span class="stat-pill bg-indigo-50 text-indigo-800 border-indigo-200">Mestre 22 · Construtor</span>
+                        <span class="stat-pill bg-emerald-50 text-emerald-800 border-emerald-200">Mão de Terra</span>
+                        <span class="stat-pill bg-rose-50 text-rose-800 border-rose-200">Carta XI · Lust</span>
+                    </div>
+                    <p class="text-sm text-brand-text-light mt-4 leading-relaxed max-w-2xl"><strong class="text-brand-text">O Guerreiro Espectral em Iniciação.</strong> Homem de terra firme, constância e presença. A minha essência taurina manifesta-se na solidez das escolhas, no prazer sensorial refinado e na construção paciente de uma vida inteira — não uma promessa futura, mas a realidade que habito agora.</p>
+                </div>
+                <blockquote class="italic text-brand-text-light font-serif border-l-4 border-brand-accent pl-4 py-4 bg-white rounded-2xl border border-slate-100 shadow-sm lg:max-w-xs flex flex-col justify-center">
+                    "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará."
+                    <span class="text-xs font-sans font-semibold not-italic mt-2 text-brand-accent">— Salmo 37:5</span>
+                </blockquote>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="bg-white rounded-xl border border-slate-100 p-4 text-center shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-brand-text-light font-semibold">Patrimônio</span>
+                    <p id="header-patrimony" class="text-lg font-bold text-brand-primary mt-1">R$ 67,1M</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-100 p-4 text-center shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-brand-text-light font-semibold">Frota</span>
+                    <p id="header-garage" class="text-lg font-bold text-brand-primary mt-1">6 veículos</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-100 p-4 text-center shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-brand-text-light font-semibold">Território</span>
+                    <p class="text-lg font-bold text-brand-primary mt-1">27 + 6</p>
+                    <span class="text-[10px] text-brand-text-light">capitais · continentes</span>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-100 p-4 text-center shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-brand-text-light font-semibold">Legado</span>
+                    <p class="text-lg font-bold text-brand-primary mt-1">Pai</p>
+                    <span class="text-[10px] text-brand-text-light">desde out/2024</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="view-identidade" class="view-section block animate-[fadeIn_0.5s_ease-out]" aria-labelledby="heading-identidade">
+            <div class="mb-8">
+                <h2 id="heading-identidade" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Identidade, Domínio & Legado</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    Este é o núcleo da minha existência e o impacto que causo no mundo. Aqui registo quem sou hoje: carácter equilibrado, papel de provedor sábio e respeitado, excelência física pelo autodomínio corporal e compromisso espiritual de erguer e inspirar o próximo, canalizando abundância pela filantropia ativa.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4">
+                <button type="button" data-subtarget="sub-carater" class="sub-tab active px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-brand-primary text-white" role="tab" aria-controls="sub-carater" aria-selected="true">🕊️ Carácter, Fé & Provedoria</button>
+                <button type="button" data-subtarget="sub-dominio" class="sub-tab px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-slate-200 text-slate-700 hover:bg-slate-300" role="tab" aria-controls="sub-dominio" aria-selected="false">💪 Domínio Corporal & Nutrição</button>
+                <button type="button" data-subtarget="sub-genetica" class="sub-tab px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-slate-200 text-slate-700 hover:bg-slate-300" role="tab" aria-controls="sub-genetica" aria-selected="false">🧬 Genética & Bio</button>
+                <button type="button" data-subtarget="sub-olfato" class="sub-tab px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-slate-200 text-slate-700 hover:bg-slate-300" role="tab" aria-controls="sub-olfato" aria-selected="false">✨ Assinatura Olfativa</button>
+            </div>
+
+            <div id="sub-carater" class="identity-subview block space-y-8 animate-[fadeIn_0.3s_ease-out]">
+                <div class="bg-gradient-to-br from-slate-800 to-brand-primary p-8 rounded-2xl border border-slate-700 shadow-sm text-white">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                        <span class="text-6xl drop-shadow-sm">⚔️</span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Missão</span>
+                            <h4 class="font-serif font-bold text-2xl mt-1 mb-2">O Guerreiro Espectral em Iniciação</h4>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                Vivo a existência como laboratório da Grande Obra. Equilibro a força pragmática do Guerreiro com a profundidade do ocultista que busca a transcendência através da disciplina e do autoconhecimento.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-50 to-blue-50 p-8 rounded-2xl border border-indigo-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                        <span class="text-6xl drop-shadow-sm">⛪</span>
+                        <div>
+                            <h4 class="font-serif font-bold text-2xl text-brand-primary mb-2">Formação Católica & Interioridade Divina</h4>
+                            <p class="text-sm text-brand-text leading-relaxed">
+                                Sou um homem fiel aos ensinamentos bíblicos, com a minha vida alinhada ao ideal de Deus. <strong>Frequento a Santa Missa aos domingos</strong>, honrando a minha sólida formação católica. Encontro na <strong>Eucaristia a simplificação definitiva de todo o esoterismo</strong>, caminhando diariamente com a absoluta e tranquila certeza de que <strong>Deus habita e age no meu interior</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-violet-50 to-purple-50 p-6 rounded-2xl border border-violet-100">
+                        <div class="text-3xl mb-3">🜍</div>
+                        <h4 class="font-bold text-lg text-brand-primary mb-2">A Grande Obra & Alquimia Interna</h4>
+                        <p class="text-sm text-brand-text leading-relaxed">
+                            Sou praticante avançado da <strong>Segunda Câmara da Gnosis (Samael Aun Weor)</strong>, com afinidade pela <strong>A∴A∴ (Astrum Argentum)</strong>. Pratico a transmutação contínua, a vigília, a alquimia no cotidiano e a conversação com o Sagrado Anjo Guardião.
+                        </p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-zinc-100 p-6 rounded-2xl border border-slate-200">
+                        <div class="text-3xl mb-3">🔢</div>
+                        <h4 class="font-bold text-lg text-brand-primary mb-2">Kin & Numerologia</h4>
+                        <ul class="text-sm text-brand-text leading-relaxed space-y-1">
+                            <li><strong>Signo Solar:</strong> Touro · Regência Vênus</li>
+                            <li><strong>Destino 1:</strong> Liderança e iniciativa</li>
+                            <li><strong>Mestre Construtor 22:</strong> Transformo ideias abstratas em grandes estruturas reais</li>
+                            <li><strong>Mão de Terra:</strong> Pragmático e confiável</li>
+                            <li><strong>Carta XI — Lust:</strong> Desejo consciente e vitalidade</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover transition duration-300">
+                        <div class="text-4xl mb-4">🕊️</div>
+                        <h3 class="text-xl font-bold mb-2 text-brand-primary">Carácter e Emoção</h3>
+                        <p class="text-sm text-brand-text-light leading-relaxed">Sou um homem pacífico e paciente ao lidar com os desafios diários. Demonstro sabedoria, discernimento e prudência em todas as decisões. Sou inteligente, disciplinado, justo, fiel, leal, feliz, bonito e emocionalmente inabalável.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover transition duration-300">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-xl font-bold mb-2 text-brand-primary">Vitalidade e Estética</h3>
+                        <p class="text-sm text-brand-text-light leading-relaxed">Sinto a energia vital e a saúde plena a fluírem no meu corpo atlético, magro, altamente funcional e resistente. A minha fisionomia reflete vigor, saúde inabalável, autoconfiança e harmonia estética.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover transition duration-300 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-full md:w-1/4 h-36 rounded-lg overflow-hidden flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80" alt="Interior de uma igreja iluminada" loading="lazy" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-3xl mb-2">👑</div>
+                        <h3 class="text-xl font-bold mb-1 text-brand-primary">Provedor Sábio & Autoridade de Mercado</h3>
+                        <p class="text-sm text-brand-text leading-relaxed">
+                            Sou <strong>Rafael Lima Borges</strong>, provedor sábio e alinhado com Deus. O meu nome é forte, respeitado e amplamente reconhecido no mercado pela integridade e competência. Construí e lidero <strong>múltiplas fontes de renda</strong> altamente rentáveis. A minha vida é marcada pela liberdade absoluta: <strong>somente possuo créditos</strong> — nenhum débito financeiro, emocional, espiritual ou de qualquer outra natureza pesa sobre mim.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 card-hover transition duration-300 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-full md:w-1/4 h-36 rounded-lg overflow-hidden flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=400&q=80" alt="Homem elegante em ambiente corporativo" loading="lazy" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-3xl mb-2">👔</div>
+                        <h3 class="text-xl font-bold mb-1 text-brand-primary">Estilo e Presença Nobre</h3>
+                        <p class="text-sm text-brand-text leading-relaxed">
+                            Visto-me com elegância intemporal e sofisticação discreta. Escolho exclusivamente o linho, o algodão pima, o cashmere e a seda nobre, sentindo a leveza e a qualidade superior dessas texturas sobre a minha pele. Essa escolha manifesta o profundo respeito que tenho pelo meu próprio corpo e sela uma presença magnética de alto padrão em qualquer ocasião.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-100 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl mb-3">✨</div>
+                            <h4 class="font-bold text-lg text-brand-primary mb-2">Transbordo e Frequência Divina</h4>
+                            <p class="text-sm text-brand-text leading-relaxed">
+                                Tenho o compromisso inabalável de mostrar às pessoas próximas que a plenitude é possível agora. Ensino-as de forma ativa a acreditar, a libertarem-se de crenças limitantes e a <strong>sintonizarem com a frequência criadora divina</strong>, onde a realização já está consumada.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl mb-3">🤝</div>
+                            <h4 class="font-bold text-lg text-brand-primary mb-2">Filantropia e Generosidade</h4>
+                            <p class="text-sm text-brand-text leading-relaxed">
+                                A minha prosperidade financeira é um canal sagrado de bênção. Pratico a filantropia ativa e generosa, estruturando projetos e doações substanciais que transformam realidades e restauram a dignidade de quem mais precisa, honrando a confiança que Deus depositou sobre minhas mãos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-dominio" class="identity-subview hidden space-y-8 animate-[fadeIn_0.3s_ease-out]" aria-labelledby="heading-dominio">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Sinergia Física Absoluta</span>
+                        <h3 id="heading-dominio" class="text-2xl font-serif font-bold text-brand-primary mt-1">Domínio sobre o Corpo</h3>
+                        <p class="text-sm text-brand-text-light mt-1">O Templo do Corpo. A expressão de controlo motor, agilidade, foco e sintonia espacial vive-se em três frentes de alto rendimento, com ancoragem pela respiração profunda no plexo solar:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden card-hover transition duration-300">
+                            <div class="h-40 relative">
+                                <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=600&q=80" alt="Atleta nadando" loading="lazy" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-lg mb-2 text-slate-800">A Fluidez (Natação)</h4>
+                                <p class="text-xs text-brand-text-light leading-relaxed">Sou um nadador consistente. Sinto a água deslizar pela minha pele enquanto domino cada braçada com resistência, velocidade e foco inabalável, superando limites físicos diariamente.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden card-hover transition duration-300">
+                            <div class="h-40 relative">
+                                <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80" alt="Dançarino em movimento" loading="lazy" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-lg mb-2 text-slate-800">O Ritmo (Dança)</h4>
+                                <p class="text-xs text-brand-text-light leading-relaxed">Sou um dançarino nato. Envolvo-me e deixo-me envolver completamente pela música. Expresso presença cénica, graça e conexão profunda com o compasso do som.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden card-hover transition duration-300">
+                            <div class="h-40 relative">
+                                <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=80" alt="Atleta em treino de luta" loading="lazy" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-lg mb-2 text-slate-800">A Disciplina (Luta)</h4>
+                                <p class="text-xs text-brand-text-light leading-relaxed">Domino habilidade excecional em luta. Possuo força explosiva, precisão milimétrica, tempo de reação e inteligência tática, com controlo absoluto sobre cada fibra muscular.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-1/3 h-48 rounded-xl overflow-hidden relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80" alt="Prato saudável com vegetais frescos" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <h3 class="text-xl font-bold text-brand-primary mb-2">Combustível de Elite: Nutrição & Jejum Funcional</h3>
+                            <p class="text-sm text-brand-text leading-relaxed">
+                                Eu honro o meu corpo mantendo uma <strong>alimentação e suplementação totalmente adequadas e personalizadas às minhas necessidades individuais</strong>. Cada refeição, micronutriente e fitoterápico é selecionado para potencializar a minha cognição e o meu rendimento. Além disso, utilizo a sabedoria fisiológica do <strong>jejum</strong> sempre que adequado para promover a purificação, a disciplina mental e a regeneração celular profunda do meu templo físico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-1/3 h-48 rounded-xl overflow-hidden relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=80" alt="Pessoa praticando yoga" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <h3 class="text-xl font-bold text-emerald-800 mb-2">O Arsenal de Regeneração: Yoga, Pilates & Massagem</h3>
+                            <p class="text-sm text-emerald-900 leading-relaxed">
+                                Compreendo que a verdadeira força exige recuperação e flexibilidade. <strong>Tenho todas as ferramentas à minha disposição</strong> para escolher a prática mais adequada ao que o meu corpo pede em cada momento. Pratico <strong>Yoga e Pilates</strong> para garantir um alinhamento postural perfeito e uma flexibilidade inabalável. Recorro a <strong>massagens terapêuticas</strong> de alto padrão sempre que necessário para dissolver tensões e restaurar a minha paz muscular e mental.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/50 p-6 rounded-2xl border border-amber-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-1/3 h-48 rounded-xl overflow-hidden relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Casal em momento íntimo sereno" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <h3 class="text-xl font-bold text-amber-900 mb-2">Autodomínio Corporal & Foco de Energia Vital</h3>
+                            <p class="text-sm text-amber-950 leading-relaxed">
+                                Domino com maestria a disciplina física e a gestão consciente do meu corpo. Pratico a <strong>transmutação sexual consciente</strong> — retenção de energia vital para elevar a vibração e nutrir o cérebro e o espírito em união tântrica mútua. Vivencio a plenitude com domínio sobre a ejaculação, direcionando essa força criadora para a minha saúde, foco mental e harmonia profunda do casal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Protocolo Ativo</span>
+                    <h3 class="text-xl font-bold text-brand-primary mt-1 mb-4">Suplementação & Culinária Funcional</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-100">
+                            <strong class="text-sm text-brand-primary block mb-1">Suporte de Metilação</strong>
+                            <p class="text-xs text-brand-text-light">Metilcobalamina (Vit. B12 ativa) contínua para compensar a enzima MTR.</p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-100">
+                            <strong class="text-sm text-brand-primary block mb-1">Modulação Inflamatória</strong>
+                            <p class="text-xs text-brand-text-light">Extrato de própolis verde, cúrcuma + piperina, gengibre e Vitamina C.</p>
+                        </div>
+                        <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+                            <strong class="text-sm text-brand-primary block mb-1">Suporte Mineral & Renal</strong>
+                            <p class="text-xs text-brand-text-light">Balanço eletrolítico com sal rosa/marinho integral em shots diários.</p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-brand-primary mb-3">Shots Matinais Estacionais (Em Jejum)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <div class="text-xs bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-slate-700">☀️ Verão:</strong> Água de coco, abacaxi, limão, própolis verde, couve, hortelã, gengibre, cúrcuma, pimenta-preta e sal rosa.</div>
+                        <div class="text-xs bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-slate-700">🍂 Outono:</strong> Água morna, limão, própolis, couve, gengibre, cúrcuma, canela, pimenta-preta, sal rosa e mel.</div>
+                        <div class="text-xs bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-slate-700">❄️ Inverno:</strong> Chá verde morno, limão, própolis, couve, chia moída, gengibre, cúrcuma, canela, pimenta-preta, sal rosa e mel.</div>
+                        <div class="text-xs bg-slate-50 p-3 rounded-lg border border-slate-100"><strong class="text-slate-700">🌸 Primavera:</strong> Água, chá de hibisco, limão, própolis, couve, chia, gengibre, cúrcuma, pimenta-preta, sal rosa e mel.</div>
+                    </div>
+
+                    <h4 class="font-bold text-brand-primary mb-3">Ensopados Estacionais de Alta Performance</h4>
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 uppercase tracking-wider">
+                                    <th class="p-3 rounded-tl-lg">Estação</th>
+                                    <th class="p-3">Prato</th>
+                                    <th class="p-3 rounded-tr-lg">Destaques</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-brand-text-light">
+                                <tr class="border-b border-slate-100"><td class="p-3 font-semibold text-brand-text">Primavera</td><td class="p-3">Ensopado Aromático</td><td class="p-3">Lentilha, peito de frango, abobrinha, cenoura, tomate pelado, azeite EV, cúrcuma e ervas.</td></tr>
+                                <tr class="border-b border-slate-100"><td class="p-3 font-semibold text-brand-text">Verão</td><td class="p-3">Refogado Tropical</td><td class="p-3">Feijão-fradinho, frango, chuchu, quiabo, milho, pimentão amarelo, cúrcuma e limão.</td></tr>
+                                <tr class="border-b border-slate-100"><td class="p-3 font-semibold text-brand-text">Outono</td><td class="p-3">Creme Ensopado</td><td class="p-3">Ervilha partida, frango, abóbora cabotiá, alho-poró, couve e gengibre.</td></tr>
+                                <tr><td class="p-3 font-semibold text-brand-text">Inverno</td><td class="p-3">Ensopado Encorpado</td><td class="p-3">Grão-de-bico, frango, batata, cogumelos Paris/Shitake, couve, páprica defumada e tahine.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-genetica" class="identity-subview hidden space-y-6 animate-[fadeIn_0.3s_ease-out]" aria-labelledby="heading-genetica">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Mapeamento Avançado de DNA</span>
+                        <h3 id="heading-genetica" class="text-2xl font-serif font-bold text-brand-primary mt-1">Genética & Otimização Biológica</h3>
+                        <p class="text-sm text-brand-text-light mt-1">Marcadores genéticos que orientam a minha nutrição, suplementação e longevidade no presente:</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-brand-primary text-white">
+                                    <th class="p-3 rounded-tl-lg">Gene / SNP</th>
+                                    <th class="p-3 text-center">Genótipo</th>
+                                    <th class="p-3 rounded-tr-lg">Função & Repercussão</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-brand-text-light">
+                                <tr class="border-b border-slate-100"><td class="p-3 font-mono text-xs text-brand-text">MTR (rs1805087)</td><td class="p-3 text-center font-bold text-brand-primary">AA</td><td class="p-3">Variante na reciclagem de homocisteína. Requer Vitamina B12 ativa (Metilcobalamina) para proteção cardiovascular.</td></tr>
+                                <tr class="border-b border-slate-100 bg-slate-50/50"><td class="p-3 font-mono text-xs text-brand-text">DRD2 (rs1800497)</td><td class="p-3 text-center font-bold text-brand-primary">GG</td><td class="p-3">Densidade ideal de receptores de dopamina D2. Foco constante, disciplina e baixa propensão a comportamentos compulsivos.</td></tr>
+                                <tr class="border-b border-slate-100"><td class="p-3 font-mono text-xs text-brand-text">CYP1A2 (rs762551)</td><td class="p-3 text-center font-bold text-brand-primary">AA</td><td class="p-3">Metabolizador ultrarrápido de cafeína e toxinas ambientais mediadas pelo citocromo P450.</td></tr>
+                                <tr class="border-b border-slate-100 bg-slate-50/50"><td class="p-3 font-mono text-xs text-brand-text">AOC1 / DAO (rs10156191)</td><td class="p-3 text-center font-bold text-brand-primary">CC</td><td class="p-3">Atividade enzimática normal da Diamina Oxidase. Degradação ideal da histamina intestinal, prevenindo névoa mental.</td></tr>
+                                <tr><td class="p-3 font-mono text-xs text-brand-text">ApoE (rs429358 TT / rs7412 TT)</td><td class="p-3 text-center font-bold text-emerald-700">E2/E2</td><td class="p-3">Genótipo raro com forte proteção neurodegenerativa, menor oxidação lipídica vascular e aumento estatístico de longevidade.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-olfato" class="identity-subview hidden space-y-6 animate-[fadeIn_0.3s_ease-out]" aria-labelledby="heading-olfato">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Sintonia Sensorial</span>
+                        <h3 id="heading-olfato" class="text-2xl font-serif font-bold text-brand-primary mt-1">O Guarda-Roupa Olfativo</h3>
+                        <p class="text-sm text-brand-text-light mt-1">Expresso-me também através do ar. Seleciono a minha assinatura olfativa de elite de acordo com a atmosfera, clima e intenção do momento:</p>
+                    </div>
+
+                    <ul class="space-y-4 border-l-2 border-slate-100 pl-4 md:pl-6">
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">☀️🌊 Bleu de Chanel</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Dia a dia e climas quentes</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Notas Cítricas, Hortelã, Incenso e Cedro. Uma aura de frescor magnético, liberdade e dinamismo sofisticado.</p>
+                        </li>
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">❄️🌙 Dior Homme Intense</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Climas frios e ocasiões noturnas</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Íris Nobre, Ambreta, Lavanda e Cedro. Uma assinatura aveludada, misteriosa e profundamente elegante para a noite.</p>
+                        </li>
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">💑 YSL La Nuit de L'Homme</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Encontros românticos</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Cardamomo Intenso, Lavanda, Bergamota e Vetiver. Sedução pura, intimidade confortável e sofisticação absoluta.</p>
+                        </li>
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">🎶🔥 Parfums de Marly Layton</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Baladas e eventos festivos</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Maçã Verde, Baunilha, Cardamomo, Lavanda e Guaiaco. Presença avassaladora, energia e magnetismo festivo nobre.</p>
+                        </li>
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">👔🏢 Creed Aventus</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Negócios e eventos formais</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Abacaxi Real, Bétula, Almíscar e Musgo de Carvalho. O aroma do power, da liderança e do sucesso inquestionável.</p>
+                        </li>
+                        <li class="relative">
+                            <div class="absolute -left-[21px] md:-left-[29px] top-1.5 w-3 h-3 rounded-full bg-brand-primary border-4 border-white"></div>
+                            <strong class="text-base text-slate-800">✨🜍 Tom Ford Oud Wood</strong>
+                            <span class="text-xs font-semibold text-brand-accent block mt-0.5 uppercase tracking-wide">Momentos especiais e íntimos</span>
+                            <p class="text-sm text-brand-text mt-1 leading-relaxed">Madeira de Oud, Sândalo, Cardamomo, Pimenta Chinesa e Baunilha. Luxo ancestral, espiritualidade e misterioso aconchegante.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-relacionamento" class="view-section hidden animate-[fadeIn_0.5s_ease-out]" aria-labelledby="heading-relacionamento">
+            <div class="mb-8">
+                <h2 id="heading-relacionamento" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Aliança e Relacionamento</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    Este é o meu porto seguro: a minha família e o amor que vivo hoje, construído sobre respeito, liderança sábia e alinhamento espiritual. Estas são as características que definem a nossa união abençoada.
+                </p>
+            </div>
+
+            <div class="relative h-64 rounded-2xl overflow-hidden shadow-md mb-6">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1200&q=80" alt="Casal abraçado em paisagem suave" loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-col justify-end p-6">
+                    <h4 class="text-white text-xl font-serif font-bold">Respeito profundo, cumplicidade inabalável e alegria diária.</h4>
+                </div>
+            </div>
+
+            <div class="mb-8 p-6 bg-blue-50/60 rounded-2xl border border-blue-100 flex items-start gap-4 shadow-sm">
+                <span class="text-4xl">📖</span>
+                <div>
+                    <h4 class="font-serif font-bold text-xl text-brand-primary mb-1.5">Fundamento de Fé do Casal</h4>
+                    <p class="text-sm text-brand-text leading-relaxed">
+                        Eu e a minha mulher seguimos princípios bíblicos convictos em toda a nossa caminhada. Temos a Bíblia Sagrada como a nossa principal referência de vida e Jesus Cristo como o nosso maior e mais perfeito exemplo a ser imitado e seguido diariamente.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-8 p-6 bg-amber-50/60 rounded-2xl border border-amber-100 flex items-start gap-4 shadow-sm">
+                <span class="text-4xl">👶</span>
+                <div>
+                    <h4 class="font-serif font-bold text-xl text-brand-primary mb-1.5">Paternidade & Legado</h4>
+                    <p class="text-sm text-brand-text leading-relaxed">
+                        Sou pai desde <strong>3 de outubro de 2024</strong>. Educo o meu filho pelo exemplo — transbordando sabedoria, presença e integridade. O meu impacto social estende-se às pessoas próximas, guiando-as na quebra de crenças limitantes, além da filantropia estruturada que pratico.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="w-full lg:w-1/3 text-center flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-100 pb-6 lg:pb-0 lg:pr-6">
+                    <div class="w-32 h-32 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-md">
+                        <span class="text-5xl">💑</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-primary">Parceria Sagrada</h3>
+                    <p class="text-brand-text-light mt-2">Um relacionamento de profundo respeito, ordem e vida abundante.</p>
+                </div>
+                <div class="w-full lg:w-2/3 flex flex-col justify-between gap-6">
+                    <div>
+                        <h4 class="text-lg font-bold text-brand-primary mb-3">A Minha Esposa é...</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Intuitiva</span>
+                                <span class="text-[10px] text-brand-text-light">Percepção aguçada</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Feminina & Submissa</span>
+                                <span class="text-[10px] text-brand-text-light">Segue a minha orientação</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Sábia no Argumentar</span>
+                                <span class="text-[10px] text-brand-text-light">Cresce e evolui continuamente</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Inteligente</span>
+                                <span class="text-[10px] text-brand-text-light">E intelectual</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Companheira</span>
+                                <span class="text-[10px] text-brand-text-light">Fiel e leal</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Saudável & Fértil</span>
+                                <span class="text-[10px] text-brand-text-light">Estável e jovem</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg text-center hover:bg-slate-100 transition">
+                                <span class="block font-bold text-brand-primary text-sm">Cheirosa & Alegre</span>
+                                <span class="text-[10px] text-brand-text-light">Presença marcante</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-amber-50/50 rounded-xl border border-amber-100">
+                                <strong class="text-brand-primary block text-xs tracking-wide uppercase">✨ Assinatura Olfativa Dela</strong>
+                                <p class="text-xs text-brand-text leading-relaxed mt-1">
+                                    <strong>Delina Exclusif (Parfums de Marly)</strong> – Uma atmosfera aveludada de Rosa Turca, baunilha cremosa e lichia. A expressão máxima de feminilidade, nobreza e magnetismo que me faz querer estar sempre perto dela.
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-100">
+                                <strong class="text-brand-primary block text-xs tracking-wide uppercase">🌹 Elegância Íntima</strong>
+                                <p class="text-xs text-brand-text leading-relaxed mt-1">
+                                    Ela veste exclusivamente <strong>lingerie de alta qualidade da Intimissimi</strong>. Peças refinadas que unem conforto absoluto, sofisticação e sensualidade, celebrando a sua beleza e o nosso ambiente de intimidade.
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-100">
+                                <strong class="text-brand-primary block text-xs tracking-wide uppercase">🧘‍♀️ Paz e Presença Plena</strong>
+                                <p class="text-xs text-brand-text leading-relaxed mt-1">
+                                    Ela é uma mulher <strong>tranquila, presente, em paz e em plena consciência</strong>. Exala leveza, serenidade interior e clareza de espírito, ancorando o nosso lar numa atmosfera contínua de harmonia e bem-estar.
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-100">
+                                <strong class="text-brand-primary block text-xs tracking-wide uppercase">🔐 Aliança Autossuficiente & Foco Individual</strong>
+                                <p class="text-xs text-brand-text leading-relaxed mt-1">
+                                    Para ela, a nossa relação tem o fim em si mesma. Está <strong>focada em trabalhar continuamente em si mesma</strong>, da mesma forma que eu estou <strong>focado em trabalhar em mim mesmo</strong>. Vivemos o alinhamento de expectativas exclusivamente dentro do nosso lar, unindo dois seres inteiros em constante evolução.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50/50 p-5 rounded-xl border border-rose-100 flex items-start gap-4">
+                        <span class="text-3xl">🚀</span>
+                        <div>
+                            <h5 class="font-bold text-rose-900 mb-1">O Meu Papel de Líder e Provedor Sábio</h5>
+                            <p class="text-sm text-rose-800 leading-relaxed">
+                                Eu sou o líder, o maior incentivador e o provedor sábio da minha esposa. Dedico a minha energia, sabedoria, amor e recursos para <strong>orientá-la e ajudá-la ativamente a viver plenamente a sua vida</strong>, celebrando cada vitória do nosso lar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-financas" class="view-section hidden animate-[fadeIn_0.5s_ease-out] w-full" aria-labelledby="heading-financas">
+            <div class="mb-8">
+                <h2 id="heading-financas" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Prosperidade & Engenharia Financeira</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    A abundância que habito e a estrutura de capital que sustenta todos os pilares da minha vida: ativos tangíveis, solidez patrimonial e múltiplas fontes de renda — tudo consolidado no presente.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-slate-900 via-brand-primary to-slate-900 text-white p-8 rounded-2xl shadow-lg mb-10 text-center md:text-left flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Patrimônio Consolidado</span>
+                    <h3 class="text-4xl font-serif font-bold mt-1 text-white">R$ 67.105.000,00</h3>
+                    <p class="text-xs text-slate-300 mt-1">Cotação de referência: R$ 5,50/USD (~ <strong>$ 12.200.909,00 USD</strong>)</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-xl border border-white/20 text-center">
+                    <span class="text-xs text-slate-200 block uppercase font-semibold">Reserva Imediata</span>
+                    <span class="text-xl font-bold text-amber-400">R$ 100.000</span>
+                    <span class="text-[10px] text-slate-300 block mt-0.5">Liquidez estratégica disponível</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-xl border border-white/20 text-center">
+                    <span class="text-xs text-slate-200 block uppercase font-semibold">Soberania Financeira</span>
+                    <span class="text-xl font-bold text-emerald-400">Apenas Créditos</span>
+                    <span class="text-[10px] text-slate-300 block mt-0.5">Zero débitos financeiros ou emocionais</span>
+                </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-800 card-hover transition">
+                    <div class="text-xs text-brand-text-light uppercase tracking-wider mb-1">1. Ativos Imobiliários</div>
+                    <div class="text-2xl font-bold text-slate-800">R$ 38.000.000</div>
+                    <div class="text-[10px] font-semibold text-blue-800 mt-1">56,6% do patrimônio</div>
+                    <p class="text-xs text-slate-500 mt-2">Mansão MEMEIA (R$ 30M), Refúgio Urbano (R$ 4,5M), Sítio Santuário (R$ 3,5M).</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-amber-500 card-hover transition">
+                    <div class="text-xs text-brand-text-light uppercase tracking-wider mb-1">2. Capital de Expansão & Renda</div>
+                    <div class="text-2xl font-bold text-slate-800">R$ 18.000.000</div>
+                    <div class="text-[10px] font-semibold text-amber-700 mt-1">26,8% do patrimônio</div>
+                    <p class="text-xs text-slate-500 mt-2">Múltiplas fontes de renda e capital de crescimento contínuo de mercado.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-emerald-500 card-hover transition">
+                    <div class="text-xs text-brand-text-light uppercase tracking-wider mb-1">3. Liquidez & Ativos Globais</div>
+                    <div class="text-2xl font-bold text-slate-800">R$ 6.500.000</div>
+                    <div class="text-[10px] font-semibold text-emerald-700 mt-1">9,7% do patrimônio</div>
+                    <p class="text-xs text-slate-500 mt-2">US$ 1.000.000,00 no exterior (R$ 5,5M) + R$ 1.000.000,00 liquidez BRL + R$ 100.000 reserva imediata.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-slate-700 card-hover transition">
+                    <div class="text-xs text-brand-text-light uppercase tracking-wider mb-1">4. Garagem & Frota</div>
+                    <div class="text-2xl font-bold text-slate-800">R$ 4.605.000</div>
+                    <div class="text-[10px] font-semibold text-slate-600 mt-1">6,9% do patrimônio</div>
+                    <p class="text-xs text-slate-500 mt-2">6 veículos quitados (G63 Brabus, RAM, Leopard 5, Troller, Pajero, XRE).</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 w-full flex flex-col items-center mb-10">
+                <h3 class="text-xl font-bold mb-4 text-center">Composição do Meu Patrimônio</h3>
+                <div class="chart-container w-full">
+                    <canvas id="financeChart" aria-label="Gráfico de barras mostrando distribuição de patrimônio" role="img"></canvas>
+                </div>
+                <p class="text-xs text-center text-slate-400 mt-4">*Estrutura 100% ancorada em créditos, independência total de débitos e sólida segurança patrimonial — a minha realidade financeira de hoje.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-amber-200 shadow-sm animate-[fadeIn_0.5s_ease-out]">
+                <div class="border-b border-amber-100 pb-4 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Liberdade de Alto Padrão</span>
+                    <h3 class="text-2xl font-serif font-bold text-brand-primary mt-1">O Propósito dos Ativos e da Abundância</h3>
+                    <p class="text-sm text-brand-text-light mt-1">Este capital consolidado sustenta-nos hoje e permite-nos, sempre que desejamos, as melhores experiências do mundo:</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 rounded-xl overflow-hidden shadow-sm card-hover transition duration-300">
+                        <div class="h-36 relative">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" alt="Mesa de jantar de alta gastronomia" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-brand-primary text-sm mb-1">Alta Gastronomia</h4>
+                            <p class="text-[11px] text-brand-text-light leading-relaxed">
+                                Desfruto de jantares memoráveis em restaurantes de chefs renomados mundialmente e premiados com estrelas Michelin. Sabor e sofisticação pura.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl overflow-hidden shadow-sm card-hover transition duration-300">
+                        <div class="h-36 relative">
+                            <img src="https://images.unsplash.com/photo-1767050387941-b97f0d5a3232?auto=format&fit=crop&w=400&q=80" alt="Quarto de luxo estilo old money com cama de dossel" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-brand-primary text-sm mb-1">Os Melhores Quartos</h4>
+                            <p class="text-[11px] text-brand-text-light leading-relaxed">
+                                Hospedo-me em resorts de extremo luxo, como o lendário <strong>Belmond Hotel das Cataratas</strong>, sempre na melhor suíte.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl overflow-hidden shadow-sm card-hover transition duration-300">
+                        <div class="h-36 relative">
+                            <img src="https://images.unsplash.com/photo-1508189860359-777d945909ef?auto=format&fit=crop&w=400&q=80" alt="Castelo majestuoso" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-brand-primary text-sm mb-1">Castelos Majestosos</h4>
+                            <p class="text-[11px] text-brand-text-light leading-relaxed">
+                                Vivo dias de nobreza nos castelos de <strong>Campos do Jordão</strong> (incluindo o Castelo da Cacau Show), respirando sofisticação e paz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl overflow-hidden shadow-sm card-hover transition duration-300">
+                        <div class="h-36 relative">
+                            <img src="https://images.unsplash.com/photo-1713843956211-1e5569ab4d48?auto=format&fit=crop&w=400&q=80" alt="Helicóptero em voo sobre paisagem" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-brand-primary text-sm mb-1">Voos Exclusivos</h4>
+                            <p class="text-[11px] text-brand-text-light leading-relaxed">
+                                Faço passeios de helicóptero privativos sobre os pontos turísticos mais famosos e deslumbrantes do mundo, contemplando tudo de cima.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-brand-bg rounded-lg border-l-4 border-brand-accent text-xs text-brand-text italic">
+                    "Vivo a vida de forma plena, provando o extraordinário sempre que quero, nos melhores lugares, com quem amo e transbordando na vida do próximo."
+                </div>
+            </div>
+        </section>
+
+        <section id="view-bens" class="view-section hidden animate-[fadeIn_0.5s_ease-out] w-full" aria-labelledby="heading-bens">
+            <div class="mb-8">
+                <h2 id="heading-bens" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Bens Materiais e Conforto</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    Os bens que possuo hoje: ferramentas de conforto, mobilidade e aventura da nossa vida. A minha frota de veículos utilitários e de luxo, consolidada e quitada.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+                <h3 class="text-2xl font-serif font-bold text-brand-accent border-b border-brand-accent/20 pb-2">A Minha Garagem</h3>
+                <div class="bg-brand-primary text-white px-5 py-3 rounded-xl text-sm shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Valor total da frota</span>
+                    <p id="garage-total" class="text-xl font-bold mt-0.5">—</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="garage-grid"></div>
+
+            <div class="mb-12">
+                <h2 class="text-3xl font-serif font-bold text-brand-primary mb-2">A Essência do Meu Lar</h2>
+                <p class="text-brand-accent font-serif italic mb-6">"A Nobreza do Tempo, a Precisão do Presente."</p>
+                <p class="text-sm text-brand-text leading-relaxed mb-8 bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                    O meu lar não é mera exibição de status exterior, mas um <strong>santuário de regeneração biológica e espiritual</strong>. É a fusão perfeita entre a estética atemporal do <em>Old Money</em> — a solidez da madeira nobre, os materiais honestos e tecidos naturais como o linho e a seda — e a <strong>tecnologia invisível</strong> que serve à vida sem poluir o olhar. Um espaço onde o mundo exterior desmorona na porta de entrada para dar lugar ao aconchego, à luz amarela bem dimensionada e ao silêncio regenerativo.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 card-hover transition duration-300">
+                        <h4 class="font-bold text-lg text-brand-primary mb-3 flex items-center gap-2"><span>🧘‍♂️</span> Rituais & Dinâmicas</h4>
+                        <ul class="space-y-3 text-sm text-brand-text-light">
+                            <li><strong class="text-slate-700">A Transição (Mudroom):</strong> O ato de tirar os sapatos marca a descompressão. A automação preditiva reconhece a nossa chegada, acendendo luzes quentes suavemente e ajustando o clima sem comandos ruidosos.</li>
+                            <li><strong class="text-slate-700">A Mesa do Amor:</strong> A cozinha é um espaço sagrado de nutrição. Alta gastronomia funcional operando em absoluto silêncio com equipamentos de performance.</li>
+                            <li><strong class="text-slate-700">Convivência:</strong> Espaços desenhados para a presença plena, um bom vinho e música, blindados contra interferências visuais e sonoras externas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 card-hover transition duration-300">
+                        <h4 class="font-bold text-lg text-brand-primary mb-3 flex items-center gap-2"><span>✨</span> Atmosfera Sensorial</h4>
+                        <ul class="space-y-3 text-sm text-brand-text-light">
+                            <li><strong class="text-slate-700">Iluminação:</strong> Exclusivamente quente (2200K - 2700K), dimerizável e indireta, com cenários automatizados (Chegada, Gastronomia, Meditação, Relaxamento).</li>
+                            <li><strong class="text-slate-700">Acústica de Estúdio:</strong> Som calibrado para absorver ecos. Frequências puras e mantras preenchem o ambiente com máxima fidelidade e leveza.</li>
+                            <li><strong class="text-slate-700">Texturas & Olfato:</strong> Madeira maciça, pedras aveludadas, metais foscos e zero sintéticos. Nichos difundem a nossa assinatura olfativa sem saturar.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 card-hover transition duration-300">
+                        <h4 class="font-bold text-lg text-brand-primary mb-3 flex items-center gap-2"><span>📐</span> Guia de Arquitetura</h4>
+                        <ul class="space-y-3 text-sm text-brand-text-light">
+                            <li><strong class="text-slate-700">O Templo de Regeneração (Spa):</strong> Hidromassagem frente a um vão de vidro com tecnologia anti-embaçante (desfogger) para preservar a vista. Chuveiro de teto de grande vazão embutido e desumidificador no gesso.</li>
+                            <li><strong class="text-slate-700">Eletros Ocultos:</strong> Geladeira 3 portas e centrais de automação totalmente escondidas/paineláveis na marcenaria de demolição (fecho-toque, freio macio).</li>
+                            <li><strong class="text-slate-700">Som Invisível:</strong> Caixas embutidas no gesso com calibração de dispersão arquitetônica.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 card-hover transition duration-300">
+                        <h4 class="font-bold text-lg text-brand-primary mb-3 flex items-center gap-2"><span>🤖</span> Automação Invisível</h4>
+                        <ul class="space-y-3 text-sm text-brand-text-light">
+                            <li><strong class="text-slate-700">Tensão Silenciosa:</strong> Mantenho automação de ponta com estética clássica. A tecnologia atua 100% invisível (sensores e painéis de metal escovado) sem "frieza futurista".</li>
+                            <li><strong class="text-slate-700">Segurança Inteligente:</strong> Fechaduras eletrónicas perfeitamente integradas ao design das portas.</li>
+                            <li><strong class="text-slate-700">Roborock Saros 20X:</strong> A limpeza autônoma de excelência, operando nos bastidores com Dual Anti-emaranhamento e Drenagem Automática de Alta Performance.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-serif font-bold text-brand-accent border-b pb-2 mb-6">Patrimônio Imobiliário</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <li class="bg-white rounded-xl shadow-sm border border-slate-100 p-5 card-hover transition duration-300 border-t-4 border-t-blue-800">
+                        <strong class="block text-lg text-brand-primary">🏰 A Mansão Santuário MEMEIA</strong>
+                        <span class="text-sm font-bold text-slate-700 block mt-2">R$ 30.000.000</span>
+                        <span class="text-xs text-brand-text-light mt-1 block">Templo de acolhimento familiar no penhasco — engenharia de alto padrão, automação invisível, spa panorâmico e jacuzzi.</span>
+                    </li>
+                    <li class="bg-white rounded-xl shadow-sm border border-slate-100 p-5 card-hover transition duration-300 border-t-4 border-t-amber-500">
+                        <strong class="block text-lg text-brand-primary">🏢 O Refúgio Urbano</strong>
+                        <span class="text-sm font-bold text-slate-700 block mt-2">R$ 4.500.000</span>
+                        <span class="text-xs text-brand-text-light mt-1 block">Apartamento nobre amplo, varanda gourmet, vista deslumbrante, geladeira 3 portas e fechaduras digitais.</span>
+                    </li>
+                    <li class="bg-white rounded-xl shadow-sm border border-slate-100 p-5 card-hover transition duration-300 border-t-4 border-t-emerald-600">
+                        <strong class="block text-lg text-brand-primary">🌳 O Sítio Santuário</strong>
+                        <span class="text-sm font-bold text-slate-700 block mt-2">R$ 3.500.000</span>
+                        <span class="text-xs text-brand-text-light mt-1 block leading-relaxed">Refúgio na natureza — solo fértil, água corrente, cavalo magnífico e animais pastando em harmonia. Santuário de paz exuberante.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="view-experiencias" class="view-section hidden animate-[fadeIn_0.5s_ease-out]" aria-labelledby="heading-experiencias">
+            <div class="mb-8">
+                <h2 id="heading-experiencias" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Experiências, Viagens e Conexões</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    A expansão da mente através da exploração do mundo — memórias vividas, territórios percorridos e conexões estabelecidas. Este é o mapa da minha presença no planeta.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Brasil Integral</h3>
+                        <p class="text-sm text-brand-text-light mb-6">Conheço as 27 capitais do Brasil: riqueza cultural, gastronomia e belezas naturais.</p>
+                        
+                        <div class="h-40 rounded-xl overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=500&q=80" alt="Paisagem urbana brasileira" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+
+                        <div class="relative w-40 h-40 mx-auto bg-slate-100 rounded-full flex items-center justify-center border-8 border-emerald-600 mb-6">
+                            <div class="text-center">
+                                <span class="text-4xl font-bold text-emerald-600 block">27</span>
+                                <span class="text-xs text-slate-500 uppercase">Capitais</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full py-2.5 bg-emerald-50 text-emerald-700 rounded-full font-semibold text-center select-none border border-emerald-200">
+                        ✔️ Conheço Todas as Capitais
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Presença Global</h3>
+                        <p class="text-sm text-brand-text-light mb-6">Estive nos 6 continentes do mundo: climas, marcos históricos e memórias permanentes.</p>
+                        
+                        <div class="h-40 rounded-xl overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=500&q=80" alt="Mapa-múndi estilizado" loading="lazy" class="w-full h-full object-cover" />
+                        </div>
+
+                        <div class="relative w-40 h-40 mx-auto bg-slate-100 rounded-full flex items-center justify-center border-8 border-brand-primary mb-6">
+                            <div class="text-center">
+                                <span class="text-4xl font-bold text-brand-primary block">6</span>
+                                <span class="text-xs text-slate-500 uppercase">Continentes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full py-2.5 bg-blue-50 text-brand-primary rounded-full font-semibold text-center select-none border border-blue-200">
+                        🌍 Conheço Todos os Continentes
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="md:ml-64 border-t border-slate-200 bg-white/80 backdrop-blur-sm mt-auto">
+        <div class="max-w-6xl mx-auto px-6 md:px-12 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-brand-text-light">
+            <div>
+                <p class="font-serif font-bold text-brand-primary text-base">Rafael Lima Borges</p>
+                <p class="text-xs mt-1">O Meu Templo · A Minha Realidade Presente</p>
+            </div>
+            <p class="text-xs italic max-w-md">"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará." — Salmo 37:5</p>
+            <p class="text-xs text-slate-400">© 2026 · Touro · Mestre 22</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" type="button" aria-label="Voltar ao topo" class="fixed bottom-6 right-6 z-30 bg-brand-primary text-white w-11 h-11 rounded-full shadow-lg flex items-center justify-center text-lg hover:bg-blue-900">
+        ↑
+    </button>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
