@@ -184,15 +184,26 @@ function setActiveMainTab(button, { updateHash = true } = {}) {
         requestAnimationFrame(initFinanceChart);
     }
 
+    if (targetId === 'view-identidade') {
+        const activeSub = document.querySelector('.sub-tab.active') || document.querySelector('.sub-tab[data-subtarget="sub-carater"]');
+        if (activeSub) setActiveSubTab(activeSub);
+    } else {
+        document.querySelectorAll('.nav-subitem').forEach(item => {
+            item.classList.remove('active');
+        });
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function setActiveSubTab(tab) {
+    const targetSubId = tab.getAttribute('data-subtarget');
     const subTabs = document.querySelectorAll('.sub-tab');
     const subViews = document.querySelectorAll('.identity-subview');
+    const navSubItems = document.querySelectorAll('.nav-subitem');
 
     subTabs.forEach(t => {
-        const selected = t === tab;
+        const selected = t.getAttribute('data-subtarget') === targetSubId;
         t.classList.toggle('active', selected);
         t.classList.toggle('bg-brand-primary', selected);
         t.classList.toggle('text-white', selected);
@@ -202,10 +213,21 @@ function setActiveSubTab(tab) {
         t.setAttribute('aria-selected', selected.toString());
     });
 
-    const targetSubId = tab.getAttribute('data-subtarget');
+    navSubItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-subtarget') === targetSubId);
+    });
+
     subViews.forEach(view => {
         view.classList.toggle('hidden', view.id !== targetSubId);
     });
+}
+
+function activateIdentitySub(subtarget) {
+    const identidadeNav = document.querySelector('.nav-item[data-target="view-identidade"]');
+    if (identidadeNav) setActiveMainTab(identidadeNav);
+
+    const contentTab = document.querySelector(`.sub-tab[data-subtarget="${subtarget}"]`);
+    if (contentTab) setActiveSubTab(contentTab);
 }
 
 function navigateFromHash() {
@@ -257,6 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', (event) => {
             setActiveMainTab(event.currentTarget);
+        });
+    });
+
+    document.querySelectorAll('.nav-subitem').forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            const subtarget = event.currentTarget.getAttribute('data-subtarget');
+            activateIdentitySub(subtarget);
         });
     });
 
