@@ -1,6 +1,6 @@
 # O Meu Templo
 
-Quadro pessoal de **Rafael Lima Borges** — identidade, família, prosperidade, bens e experiências vividas no presente.
+Quadro pessoal de **Rafael Borges** — identidade, família, prosperidade, bens e experiências vividas no presente.
 
 ## Site publicado
 
