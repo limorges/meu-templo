@@ -1,15 +1,15 @@
 const garageData = [
-    { name: 'Honda XRE 300', year: '2016-2018', color: 'Preta', type: 'Moto Urbana', category: 'Moto', owner: 'Minha', value: 19800, description: 'Liberdade e agilidade diária.' },
-    { name: 'Mitsubishi Pajero TR4 Aut.', year: '2007', color: 'Preto', type: 'SUV', category: 'Off-Road Prático', owner: 'Minha', value: 41200, description: 'Robustez urbana e para trilhas.' },
-    { name: 'Troller TX4', year: '2021', color: 'N/A', type: 'Jipe', category: 'Off-Road Puro', owner: 'Minha', value: 235000, description: 'Força bruta e capacidade para qualquer terreno.' },
-    { name: 'Dodge RAM', year: '2026', color: 'Preta', type: 'Picape Premium', category: 'Picape Premium', owner: 'Dela', value: 450000, description: 'Conforto, potência e luxo.' },
-    { name: 'BYD Leopard 5', year: '2026', color: 'Preto', type: 'Híbrido Off-Road', category: 'Híbrido Moderno', owner: 'Minha', value: 500000, description: 'Engenharia híbrida off-road, impetuosidade e tecnologia.' },
-    { name: 'Mercedes G63 Brabus V8', year: '2026', color: 'Cinza Metálico', type: 'Super SUV Elite', category: 'Super SUV Elite', owner: 'Minha', value: 5000000, description: 'O ápice do refinamento automotivo e potência.' }
+    { name: 'Honda XRE 300', year: '2016-2018', color: 'Preta', type: 'Moto Urbana', category: 'Moto', owner: 'Minha', value: 5000, description: 'Liberdade e agilidade diária.' },
+    { name: 'Mitsubishi Pajero TR4 Aut.', year: '2007', color: 'Preto', type: 'SUV', category: 'Off-Road Prático', owner: 'Minha', value: 10000, description: 'Robustez urbana e para trilhas.' },
+    { name: 'Troller TX4', year: '2021', color: 'N/A', type: 'Jipe', category: 'Off-Road Puro', owner: 'Minha', value: 45000, description: 'Força bruta e capacidade para qualquer terreno.' },
+    { name: 'Dodge RAM', year: '2026', color: 'Preta', type: 'Picape Premium', category: 'Picape Premium', owner: 'Dela', value: 80000, description: 'Conforto, potência e luxo.' },
+    { name: 'BYD Leopard 5', year: '2026', color: 'Preto', type: 'Híbrido Off-Road', category: 'Híbrido Moderno', owner: 'Minha', value: 90000, description: 'Engenharia híbrida off-road, impetuosidade e tecnologia.' },
+    { name: 'Mercedes G63 Brabus V8', year: '2026', color: 'Cinza Metálico', type: 'Super SUV Elite', category: 'Super SUV Elite', owner: 'Minha', value: 600000, description: 'O ápice do refinamento automotivo e potência.' }
 ];
 
 const financeData = {
     labels: ['Ativos Imobiliários', 'Capital de Expansão', 'Liquidez & Globais', 'Garagem & Frota'],
-    values: [38000000, 18000000, 6500000, 4605000],
+    values: [7000000, 3250000, 1200000, 750000],
     colors: ['#1E3A8A', '#D97706', '#10B981', '#475569']
 };
 
@@ -18,18 +18,32 @@ const BIRTH_DATE = new Date(1993, 4, 19);
 
 let financeChartInstance = null;
 
-function formatCurrency(value) {
-    return 'R$ ' + value.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+function formatUSD(value) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(value);
 }
 
-function formatCompactCurrency(value) {
+function formatUSDDetailed(value) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(value);
+}
+
+function formatCompactUSD(value) {
     if (value >= 1_000_000) {
-        return 'R$ ' + (value / 1_000_000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'M';
+        return '$' + (value / 1_000_000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M';
     }
     if (value >= 1_000) {
-        return 'R$ ' + (value / 1_000).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + 'k';
+        return '$' + (value / 1_000).toLocaleString('en-US', { maximumFractionDigits: 0 }) + 'k';
     }
-    return formatCurrency(value);
+    return formatUSD(value);
 }
 
 function calculateAge(birthDate) {
@@ -78,14 +92,14 @@ function renderGarage() {
                 <p class="text-sm text-slate-500 mb-1">${item.type}</p>
                 <p class="text-xs text-brand-text-light mb-2">${item.description}</p>
                 <p class="text-xs text-brand-text-light">Cor: ${item.color}</p>
-                <p class="text-sm font-bold text-brand-primary mt-3">${formatCurrency(item.value)}</p>
+                <p class="text-sm font-bold text-brand-primary mt-3">${formatUSD(item.value)}</p>
             </div>
         `;
         grid.appendChild(card);
     });
 
     if (totalEl) {
-        totalEl.textContent = formatCurrency(getGarageTotal());
+        totalEl.textContent = formatUSDDetailed(getGarageTotal());
     }
 }
 
@@ -101,7 +115,7 @@ function initFinanceChart() {
         data: {
             labels: financeData.labels,
             datasets: [{
-                label: 'Patrimônio Atual (R$)',
+                label: 'Patrimônio Atual (USD)',
                 data: financeData.values,
                 backgroundColor: financeData.colors,
                 borderRadius: 8,
@@ -118,7 +132,7 @@ function initFinanceChart() {
                         label(context) {
                             const value = context.raw;
                             const pct = ((value / PATRIMONY_TOTAL) * 100).toFixed(1);
-                            return `${formatCurrency(value)} (${pct}%)`;
+                            return `${formatUSDDetailed(value)} (${pct}%)`;
                         }
                     }
                 }
@@ -134,10 +148,10 @@ function initFinanceChart() {
                 },
                 y: {
                     beginAtZero: true,
-                    title: { display: true, text: 'Valor em R$' },
+                    title: { display: true, text: 'Valor em USD' },
                     ticks: {
                         callback(value) {
-                            return formatCompactCurrency(value);
+                            return formatCompactUSD(value);
                         }
                     }
                 }
@@ -217,7 +231,7 @@ function updateDynamicContent() {
     const garageEl = document.getElementById('header-garage');
 
     if (ageEl) ageEl.textContent = `${calculateAge(BIRTH_DATE)} anos`;
-    if (patrimonyEl) patrimonyEl.textContent = formatCompactCurrency(PATRIMONY_TOTAL);
+    if (patrimonyEl) patrimonyEl.textContent = formatCompactUSD(PATRIMONY_TOTAL);
     if (garageEl) garageEl.textContent = `${garageData.length} veículos`;
 }
 
