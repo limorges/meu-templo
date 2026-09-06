@@ -12,9 +12,9 @@ O GitHub Pages está ativo a partir da branch `main` (pasta raiz `/`).
 
 | Arquivo       | Função                                      |
 |---------------|---------------------------------------------|
-| `index.html`  | Página principal e conteúdo das seções      |
+| `index.html`  | Página principal e conteúdo das seções (inclui Filantropia do Círculo) |
 | `styles.css`  | Estilos complementares                      |
-| `app.js`      | Dados dinâmicos (garagem, finanças, idade)  |
+| `app.js`      | Dados dinâmicos (garagem, finanças, idade) e navegação |
 
 ## Desenvolvimento local
 

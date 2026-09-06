@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="O templo de Rafael Borges — identidade, família, prosperidade, bens e experiências vividas no presente.">
     <meta name="author" content="Rafael Borges">
+    <meta name="color-scheme" content="dark light">
     <link rel="canonical" href="https://limorges.github.io/meu-templo/">
     <meta property="og:title" content="O Meu Templo — Rafael Borges">
     <meta property="og:description" content="Identidade, família, prosperidade, bens e experiências — a realidade presente de Rafael Borges.">
@@ -13,21 +14,67 @@
     <meta property="og:locale" content="pt_BR">
     <title>O Meu Templo — Rafael Borges</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛪</text></svg>">
+    <script>
+        (function () {
+            var STORAGE_KEY = 'meu-templo-theme';
+
+            function getTheme() {
+                return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            }
+
+            function applyTheme(theme) {
+                var next = theme === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                try {
+                    localStorage.setItem(STORAGE_KEY, next);
+                } catch (e) { /* ignore */ }
+
+                var button = document.getElementById('theme-toggle');
+                if (button) {
+                    var isDark = next === 'dark';
+                    button.setAttribute('aria-label', isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro');
+                    button.title = isDark ? 'Tema claro' : 'Tema escuro';
+                }
+
+                document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+            }
+
+            try {
+                var stored = localStorage.getItem(STORAGE_KEY);
+                applyTheme(stored === 'light' || stored === 'dark' ? stored : 'dark');
+            } catch (e) {
+                applyTheme('dark');
+            }
+
+            document.addEventListener('click', function (event) {
+                var button = event.target.closest && event.target.closest('#theme-toggle');
+                if (!button) return;
+                event.preventDefault();
+                applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyTheme(getTheme());
+            });
+
+            window.MeuTemploTheme = { getTheme: getTheme, setTheme: applyTheme };
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap">
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=14">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'brand-bg': '#FAF9F6',
-                        'brand-surface': '#FFFFFF',
-                        'brand-primary': '#1E3A8A',
-                        'brand-accent': '#D97706',
-                        'brand-text': '#334155',
-                        'brand-text-light': '#64748B'
+                        'brand-bg': 'var(--brand-bg)',
+                        'brand-surface': 'var(--brand-surface)',
+                        'brand-primary': 'var(--brand-primary)',
+                        'brand-accent': 'var(--brand-accent)',
+                        'brand-text': 'var(--brand-text)',
+                        'brand-text-light': 'var(--brand-text-light)'
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -43,9 +90,15 @@
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
     <nav class="sidebar-nav w-full md:w-64 bg-white border-r border-slate-200 shadow-sm z-20 flex-shrink-0 sticky top-0 md:fixed md:left-0 md:top-0 md:h-screen md:overflow-y-auto md:flex md:flex-col" role="navigation" aria-label="Navegação principal">
-        <div class="p-6 border-b border-slate-100">
-            <h1 class="text-2xl font-serif font-bold text-brand-primary">O Meu Templo</h1>
-            <p class="text-xs text-brand-text-light mt-1">A Minha Realidade Presente</p>
+        <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+                <h1 class="text-2xl font-serif font-bold text-brand-primary">O Meu Templo</h1>
+                <p class="text-xs text-brand-text-light mt-1">A Minha Realidade Presente</p>
+            </div>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar para tema claro" title="Alternar tema">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+            </button>
         </div>
         <ul class="mobile-nav-scroll flex flex-row md:flex-col overflow-x-auto md:overflow-x-hidden p-2 md:p-0 md:pt-2" role="tablist">
             <li class="nav-group shrink-0 md:shrink">
@@ -81,6 +134,12 @@
                 </button>
             </li>
             <li>
+                <button type="button" data-target="view-filantropia" class="nav-item w-full text-left" role="tab" aria-controls="view-filantropia" aria-selected="false">
+                    <span class="nav-icon" aria-hidden="true">🕊️</span>
+                    <span class="nav-label">Filantropia</span>
+                </button>
+            </li>
+            <li>
                 <button type="button" data-target="view-bens" class="nav-item w-full text-left" role="tab" aria-controls="view-bens" aria-selected="false">
                     <span class="nav-icon" aria-hidden="true">🚗</span>
                     <span class="nav-label">Bens e Conforto</span>
@@ -93,9 +152,15 @@
                 </button>
             </li>
         </ul>
-        <p class="hidden md:block px-6 py-4 text-[10px] text-slate-400 leading-relaxed border-t border-slate-100 mt-auto">
-            Alt + 1–5 para trocar de secção
-        </p>
+        <div class="border-t border-slate-100 mt-auto p-4 md:p-6 space-y-3">
+            <button type="button" id="btn-print" class="print-btn w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white text-brand-primary hover:bg-slate-50 hover:border-brand-primary transition-colors">
+                <span aria-hidden="true">🖨️</span>
+                Imprimir templo
+            </button>
+            <p class="hidden md:block text-[10px] text-slate-400 leading-relaxed">
+                Alt + 1–6 para trocar de secção
+            </p>
+        </div>
     </nav>
 
     <main class="flex-1 p-6 md:p-12 w-full md:ml-64 max-w-6xl mx-auto">
@@ -150,11 +215,11 @@
             <div class="mb-8">
                 <h2 id="heading-identidade" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Identidade, Domínio & Legado</h2>
                 <p class="text-lg text-brand-text leading-relaxed">
-                    Este é o núcleo da minha existência e o impacto que causo no mundo. Aqui registo quem sou hoje: carácter equilibrado, papel de provedor sábio e respeitado, excelência física pelo autodomínio corporal e compromisso espiritual de erguer e inspirar o próximo, canalizando abundância pela filantropia ativa.
+                    Este é o núcleo da minha existência e o impacto que causo no mundo. Aqui registo quem sou hoje: carácter equilibrado, papel de provedor sábio e respeitado, excelência física pelo autodomínio corporal e o compromisso de iniciar, com discrição, quem me é próximo — para que tenham estrutura e caminhem sozinhos.
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4">
+            <div class="identity-subtabs flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4">
                 <button type="button" data-subtarget="sub-carater" class="sub-tab active px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-brand-primary text-white" role="tab" aria-controls="sub-carater" aria-selected="true">🕊️ Carácter, Fé & Provedoria</button>
                 <button type="button" data-subtarget="sub-dominio" class="sub-tab px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-slate-200 text-slate-700 hover:bg-slate-300" role="tab" aria-controls="sub-dominio" aria-selected="false">💪 Domínio Corporal & Nutrição</button>
                 <button type="button" data-subtarget="sub-genetica" class="sub-tab px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 bg-slate-200 text-slate-700 hover:bg-slate-300" role="tab" aria-controls="sub-genetica" aria-selected="false">🧬 Genética & Bio</button>
@@ -251,22 +316,22 @@
                     <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-100 flex flex-col justify-between">
                         <div>
                             <div class="text-3xl mb-3">✨</div>
-                            <h4 class="font-bold text-lg text-brand-primary mb-2">Transbordo e Frequência Divina</h4>
+                            <h4 class="font-bold text-lg text-brand-primary mb-2">Iniciação com os Próximos</h4>
                             <p class="text-sm text-brand-text leading-relaxed">
-                                Tenho o compromisso inabalável de mostrar às pessoas próximas que a plenitude é possível agora. Ensino-as de forma ativa a acreditar, a libertarem-se de crenças limitantes e a <strong>sintonizarem com a frequência criadora divina</strong>, onde a realização já está consumada.
+                                Com quem me é próximo, o objetivo é sutil: <strong>modular o pensamento</strong>, cada um no seu nível, para cocriar a vida que deseja. Participo deste começo — uma iniciação — para que tenham base e estrutura fortalecida; depois, caminham sozinhos, cada um no seu momento.
                             </p>
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100 flex flex-col justify-between">
+                    <button type="button" data-target="view-filantropia" class="nav-item-jump text-left bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100 flex flex-col justify-between hover:border-blue-200 transition cursor-pointer w-full">
                         <div>
-                            <div class="text-3xl mb-3">🤝</div>
+                            <div class="text-3xl mb-3">🕊️</div>
                             <h4 class="font-bold text-lg text-brand-primary mb-2">Filantropia e Generosidade</h4>
                             <p class="text-sm text-brand-text leading-relaxed">
-                                A minha prosperidade financeira é um canal sagrado de bênção. Pratico a filantropia ativa e generosa, estruturando projetos e doações substanciais que transformam realidades e restauram a dignidade de quem mais precisa, honrando a confiança que Deus depositou sobre minhas mãos.
+                                A prosperidade sustenta esse começo. Uma pessoa de cada vez; o círculo abre-se em cadeia. Desejos <strong>lúdicos</strong>, no ritmo de cada um; capacidade primeiro — o recurso entra depois, em silêncio. Ver Filantropia.
                             </p>
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
@@ -508,7 +573,7 @@
                 <div>
                     <h4 class="font-serif font-bold text-xl text-brand-primary mb-1.5">Paternidade & Legado</h4>
                     <p class="text-sm text-brand-text leading-relaxed">
-                        Sou pai desde <strong>3 de outubro de 2024</strong>. Educo o meu filho pelo exemplo — transbordando sabedoria, presença e integridade. O meu impacto social estende-se às pessoas próximas, guiando-as na quebra de crenças limitantes, além da filantropia estruturada que pratico.
+                        Sou pai desde <strong>3 de outubro de 2024</strong>. Educo o meu filho pelo exemplo — presença, sabedoria e integridade. Com as pessoas próximas, o mesmo espírito: ajudar a modular o pensamento, cada um no seu nível, e acompanhar só o começo — para que depois caminhem sozinhos. A filantropia do círculo dá estrutura a esse gesto.
                     </p>
                 </div>
             </div>
@@ -724,6 +789,171 @@
             </div>
         </section>
 
+        <section id="view-filantropia" class="view-section hidden animate-[fadeIn_0.5s_ease-out] w-full" aria-labelledby="heading-filantropia">
+            <div class="mb-8">
+                <h2 id="heading-filantropia" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Filantropia do Círculo</h2>
+                <p class="text-lg text-brand-text leading-relaxed">
+                    Com família e amigos próximos, o gesto não é ensinar uma doutrina nem empurrar uma fórmula. É <strong>iniciar</strong> — de forma indireta, no nível de cada um — um caminho em que o pensamento se modula e a pessoa cocria a vida que deseja. Eu participo deste começo para oferecer base e estrutura; o resto é caminhada própria, no tempo de cada um. O patrimônio que Deus confiou às minhas mãos sustenta esse gesto: desejo lúdico, capacidade demonstrada, e só então o recurso — em silêncio.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-slate-900 via-brand-primary to-slate-900 text-white p-8 rounded-2xl shadow-lg mb-10 flex flex-col lg:flex-row items-stretch justify-between gap-6">
+                <div class="flex-1">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Iniciação · Cada um no seu ritmo</span>
+                    <h3 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">Modular o pensamento · Cocriar · Caminhar sozinho</h3>
+                    <p class="text-sm text-slate-200 mt-3 leading-relaxed max-w-2xl">
+                        Contratei (PJ) uma consultoria de finanças, projetos de vida e espiritualidade como ponte — sem agressividade, sem doutrina. Eu abro só a <strong class="text-white">primeira conversa</strong>; o círculo cresce em cadeia até ~20. A consultoria <strong class="text-white">não sugere nem incita</strong>: toma notas e questiona se aquilo faz sentido — e porquê. Os desejos são <strong class="text-white">lúdicos</strong>, no que cada um acredita poder conquistar e sustentar. Eu entro no começo com estrutura; o recurso financeiro só depois da capacidade — e, <strong class="text-white">a princípio, sem a pessoa saber</strong>.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 lg:w-64">
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Início</span>
+                        <span class="text-2xl font-bold text-white">1</span>
+                        <span class="text-[10px] text-slate-300 block">pessoa</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Horizonte</span>
+                        <span class="text-2xl font-bold text-white">~20</span>
+                        <span class="text-[10px] text-slate-300 block">em cadeia</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Desejo</span>
+                        <span class="text-lg font-bold text-amber-300">Lúdico</span>
+                        <span class="text-[10px] text-slate-300 block">e sustentável</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Aporte</span>
+                        <span class="text-lg font-bold text-emerald-400">Surpresa</span>
+                        <span class="text-[10px] text-slate-300 block">após capacidade</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Papel</span>
+                    <h3 class="text-xl font-serif font-bold text-brand-primary mt-1 mb-3">Eu</h3>
+                    <ul class="text-sm text-brand-text space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Participo da iniciação: abro a primeira pessoa e ofereço base e estrutura</li>
+                        <li>Não imponho doutrina — o tom é indireto, no nível de cada um</li>
+                        <li>Defino teto global e princípios</li>
+                        <li>Entro com o recurso quando a capacidade estiver comprovada — a princípio, em silêncio</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Papel</span>
+                    <h3 class="text-xl font-serif font-bold text-brand-primary mt-1 mb-3">Consultoria (PJ)</h3>
+                    <ul class="text-sm text-brand-text space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Toma notas do que a pessoa traz — sem sugerir nem incitar</li>
+                        <li>Questiona se aquilo faz sentido e porquê</li>
+                        <li>Acompanha a prova de capacidade a partir do que a própria pessoa nomeou</li>
+                        <li>Pode contratar profissionais (ex.: psicólogo); não revela o aporte antecipado</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Papel</span>
+                    <h3 class="text-xl font-serif font-bold text-brand-primary mt-1 mb-3">Participantes</h3>
+                    <ul class="text-sm text-brand-text space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Modular o pensamento no próprio ritmo — cocriar a vida que desejam</li>
+                        <li>Nomeiam um desejo lúdico dentro do que acreditam conquistar e sustentar</li>
+                        <li>Assumem o caminho; mostram-se capazes de fazê-lo acontecer</li>
+                        <li>Com base fortalecida, caminham sozinhos — e podem abrir a conversa a outra pessoa</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm mb-10">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Cronologia</span>
+                    <h3 class="text-2xl font-serif font-bold text-brand-primary mt-1">Iniciação · Desejo · Prova · Surpresa do recurso</h3>
+                    <p class="text-sm text-brand-text-light mt-1">O círculo cresce em cadeia. Eu fortaleço o começo; cada um, no seu momento, segue sozinho. O dinheiro só depois da capacidade.</p>
+                </div>
+
+                <ol class="space-y-6">
+                    <li class="flex gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-primary text-white font-bold flex items-center justify-center">1</span>
+                        <div>
+                            <h4 class="font-bold text-brand-primary">Abertura — a iniciação</h4>
+                            <p class="text-sm text-brand-text leading-relaxed mt-1">
+                                Conecto apenas a primeira pessoa à consultoria. Começa um acompanhamento discreto (finanças, projetos de vida, dimensão interior), no nível dela — sem pressão, sem fórmula pronta.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-primary text-white font-bold flex items-center justify-center">2</span>
+                        <div>
+                            <h4 class="font-bold text-brand-primary">Cadeia de indicação</h4>
+                            <p class="text-sm text-brand-text leading-relaxed mt-1">
+                                Essa pessoa abre a conversa a outra do círculo e indica o intermediário. Eu não preciso intervir — o horizonte de ~20 cresce por confiança em cadeia.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-primary text-white font-bold flex items-center justify-center">3</span>
+                        <div>
+                            <h4 class="font-bold text-brand-primary">Desejo lúdico e sustentável</h4>
+                            <p class="text-sm text-brand-text leading-relaxed mt-1">
+                                A pessoa nomeia o desejo. A consultoria regista e pergunta: faz sentido? Porquê? Cabe no que ela acredita ser capaz de conquistar e sustentar? Não sugere caminhos nem empurra ambição — só esclarece, pelo questionamento, se o desejo é lúdico, próprio e sustentável. Fora disso, não avança.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-primary text-white font-bold flex items-center justify-center">4</span>
+                        <div>
+                            <h4 class="font-bold text-brand-primary">Prova de capacidade</h4>
+                            <p class="text-sm text-brand-text leading-relaxed mt-1">
+                                A pessoa caminha no plano como se o cumprimento dependesse dela. Precisa mostrar-se capaz — com atos, constância e marcos concretos — de fazer aquele desejo acontecer. Sem essa prova, não há cumprimento financiado.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-accent text-white font-bold flex items-center justify-center">5</span>
+                        <div>
+                            <h4 class="font-bold text-brand-primary">Recurso que cumpre o desejo</h4>
+                            <p class="text-sm text-brand-text leading-relaxed mt-1">
+                                Quando a capacidade está comprovada, eu entro com o recurso financeiro para o desejo se cumprir. A princípio a pessoa não sabe que eu financiaria: o presente aparece como surpresa do caminho, não como expectativa desde o início. Valores individuais e sigilo entre pares.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-100">
+                    <h3 class="text-xl font-serif font-bold text-brand-primary mb-3">Princípios que não abro mão</h3>
+                    <ul class="text-sm text-brand-text space-y-2 leading-relaxed list-disc pl-4">
+                        <li><strong>Tom sutil</strong> — indireto, sem agressividade; cada um no seu nível e no seu tempo</li>
+                        <li><strong>Modular o pensamento</strong> — cocriar a vida desejada, não impor uma doutrina</li>
+                        <li><strong>Iniciação, não dependência</strong> — participo do começo; a base fortalecida permite caminhar sozinho</li>
+                        <li><strong>Desejo lúdico</strong> — leve, vivo, dentro do que a pessoa acredita conquistar e sustentar</li>
+                        <li><strong>Notas e perguntas</strong> — a consultoria não sugere nem incita; questiona se faz sentido e porquê</li>
+                        <li><strong>Capacidade antes do recurso</strong> — ela precisa mostrar que consegue fazer acontecer</li>
+                        <li><strong>Surpresa do aporte</strong> — a princípio, não sabe que eu entraria com o dinheiro</li>
+                        <li><strong>Presente</strong> — não é empréstimo nem cobrança futura</li>
+                        <li><strong>Sigilo entre pares</strong> — cada um conhece só o próprio caminho</li>
+                        <li><strong>Cadeia sem a minha mão</strong> — quem já está no processo apresenta o intermediário</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100">
+                    <h3 class="text-xl font-serif font-bold text-brand-primary mb-3">O que a consultoria entrega</h3>
+                    <ul class="text-sm text-brand-text space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Notas fiéis do que a pessoa trouxe — sem direcionar</li>
+                        <li>Perguntas de sentido e porquê em torno do desejo e da sustentabilidade</li>
+                        <li>Registo dos marcos de prova de capacidade que a própria pessoa assumiu</li>
+                        <li>Acompanhamento sem revelar o aporte antecipado</li>
+                        <li>Sinal a mim quando a pessoa se mostrou capaz; pedido de recurso para cumprir o desejo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-brand-bg p-6 md:p-8 rounded-2xl border border-slate-200">
+                <blockquote class="font-serif italic text-brand-text text-lg leading-relaxed">
+                    “Participo do começo — para que tenham base. Depois, cada um caminha sozinho, no seu momento.”
+                </blockquote>
+                <p class="text-xs text-brand-text-light mt-4 uppercase tracking-wider font-semibold">Status · Contrato PJ · Iniciação com 1 pessoa · Modular o pensamento · Capacidade antes do recurso · Horizonte ~20</p>
+            </div>
+        </section>
+
         <section id="view-bens" class="view-section hidden animate-[fadeIn_0.5s_ease-out] w-full" aria-labelledby="heading-bens">
             <div class="mb-8">
                 <h2 id="heading-bens" class="section-title text-3xl font-serif font-bold text-brand-primary mb-4">Bens Materiais e Conforto</h2>
@@ -879,6 +1109,6 @@
         ↑
     </button>
 
-    <script src="app.js" defer></script>
+    <script src="app.js?v=14" defer></script>
 </body>
 </html>

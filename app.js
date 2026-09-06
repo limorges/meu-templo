@@ -89,7 +89,7 @@ function renderGarage() {
                     </h4>
                     <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-600 shrink-0">${item.year}</span>
                 </div>
-                <p class="text-sm text-slate-500 mb-1">${item.type}</p>
+                <p class="text-sm text-brand-text-light mb-1">${item.type}</p>
                 <p class="text-xs text-brand-text-light mb-2">${item.description}</p>
                 <p class="text-xs text-brand-text-light">Cor: ${item.color}</p>
                 <p class="text-sm font-bold text-brand-primary mt-3">${formatUSD(item.value)}</p>
@@ -103,12 +103,26 @@ function renderGarage() {
     }
 }
 
+function getTheme() {
+    if (window.MeuTemploTheme && typeof window.MeuTemploTheme.getTheme === 'function') {
+        return window.MeuTemploTheme.getTheme();
+    }
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function getChartTickColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue('--brand-text-light').trim() || '#94A3B8';
+}
+
 function initFinanceChart() {
     const canvas = document.getElementById('financeChart');
     if (!canvas || typeof Chart === 'undefined') return;
 
     const ctx = canvas.getContext('2d');
     if (financeChartInstance) financeChartInstance.destroy();
+
+    const tickColor = getChartTickColor();
+    const isDark = getTheme() === 'dark';
 
     financeChartInstance = new Chart(ctx, {
         type: 'bar',
@@ -128,6 +142,11 @@ function initFinanceChart() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
+                    backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+                    titleColor: isDark ? '#E2E8F0' : '#334155',
+                    bodyColor: isDark ? '#CBD5E1' : '#64748B',
+                    borderColor: isDark ? '#334155' : '#E2E8F0',
+                    borderWidth: 1,
                     callbacks: {
                         label(context) {
                             const value = context.raw;
@@ -142,21 +161,32 @@ function initFinanceChart() {
                     ticks: {
                         maxRotation: 45,
                         minRotation: 0,
-                        font: { size: 11 }
+                        font: { size: 11 },
+                        color: tickColor
                     },
                     grid: { display: false }
                 },
                 y: {
                     beginAtZero: true,
-                    title: { display: true, text: 'Valor em USD' },
+                    title: { display: true, text: 'Valor em USD', color: tickColor },
                     ticks: {
+                        color: tickColor,
                         callback(value) {
                             return formatCompactUSD(value);
                         }
+                    },
+                    grid: {
+                        color: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)'
                     }
                 }
             }
         }
+    });
+}
+
+function setupThemeToggle() {
+    document.addEventListener('themechange', () => {
+        if (financeChartInstance) initFinanceChart();
     });
 }
 
@@ -236,6 +266,7 @@ function navigateFromHash() {
         identidade: 'view-identidade',
         relacionamento: 'view-relacionamento',
         financas: 'view-financas',
+        filantropia: 'view-filantropia',
         bens: 'view-bens',
         experiencias: 'view-experiencias'
     };
@@ -257,6 +288,115 @@ function updateDynamicContent() {
     if (garageEl) garageEl.textContent = `${garageData.length} veículos`;
 }
 
+let printRestoreState = null;
+let isPrintPreparing = false;
+
+function revealAllContentForPrint() {
+    if (printRestoreState) return;
+
+    const views = document.querySelectorAll('.view-section');
+    const subViews = document.querySelectorAll('.identity-subview');
+    const activeView = document.querySelector('.view-section:not(.hidden)');
+    const activeSub = document.querySelector('.identity-subview:not(.hidden)');
+
+    printRestoreState = {
+        viewId: activeView ? activeView.id : null,
+        subId: activeSub ? activeSub.id : null
+    };
+
+    views.forEach(view => view.classList.remove('hidden'));
+    subViews.forEach(view => view.classList.remove('hidden'));
+    initFinanceChart();
+}
+
+function waitForImage(img, timeoutMs = 12000) {
+    if (img.complete && img.naturalWidth > 0) {
+        return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+        const done = () => {
+            clearTimeout(timer);
+            resolve();
+        };
+        const timer = setTimeout(done, timeoutMs);
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+    });
+}
+
+function loadAllImagesForPrint() {
+    const images = Array.from(document.querySelectorAll('main img'));
+
+    return Promise.all(images.map((img) => {
+        img.setAttribute('loading', 'eager');
+        img.setAttribute('decoding', 'sync');
+
+        // Força o browser a pedir a imagem (lazy em secções ocultas não carrega).
+        const src = img.currentSrc || img.getAttribute('src');
+        if (src) {
+            img.src = src;
+        }
+
+        return waitForImage(img);
+    }));
+}
+
+async function prepareForPrint() {
+    revealAllContentForPrint();
+    await loadAllImagesForPrint();
+}
+
+function restoreAfterPrint() {
+    if (!printRestoreState) return;
+
+    const { viewId, subId } = printRestoreState;
+    printRestoreState = null;
+
+    if (viewId) {
+        const navBtn = document.querySelector(`.nav-item[data-target="${viewId}"]`);
+        if (navBtn) setActiveMainTab(navBtn, { updateHash: false });
+    }
+
+    if (subId) {
+        const subTab = document.querySelector(`.sub-tab[data-subtarget="${subId}"]`);
+        if (subTab) setActiveSubTab(subTab);
+    }
+}
+
+function setupPrint() {
+    const printBtn = document.getElementById('btn-print');
+
+    if (printBtn) {
+        printBtn.addEventListener('click', async () => {
+            if (isPrintPreparing) return;
+            isPrintPreparing = true;
+
+            const originalLabel = printBtn.innerHTML;
+            printBtn.disabled = true;
+            printBtn.setAttribute('aria-busy', 'true');
+            printBtn.innerHTML = '<span aria-hidden="true">⏳</span> A preparar imagens…';
+
+            try {
+                await prepareForPrint();
+                // Um frame para o layout/pintura das imagens antes do diálogo.
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                window.print();
+            } finally {
+                printBtn.disabled = false;
+                printBtn.removeAttribute('aria-busy');
+                printBtn.innerHTML = originalLabel;
+                isPrintPreparing = false;
+            }
+        });
+    }
+
+    window.addEventListener('beforeprint', () => {
+        revealAllContentForPrint();
+    });
+    window.addEventListener('afterprint', restoreAfterPrint);
+}
+
 function setupBackToTop() {
     const button = document.getElementById('back-to-top');
     if (!button) return;
@@ -273,12 +413,22 @@ function setupBackToTop() {
 document.addEventListener('DOMContentLoaded', () => {
     renderGarage();
     updateDynamicContent();
+    setupThemeToggle();
     setupBackToTop();
+    setupPrint();
     navigateFromHash();
 
     document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', (event) => {
             setActiveMainTab(event.currentTarget);
+        });
+    });
+
+    document.querySelectorAll('.nav-item-jump').forEach(btn => {
+        btn.addEventListener('click', (event) => {
+            const targetId = event.currentTarget.getAttribute('data-target');
+            const navBtn = document.querySelector(`.nav-item[data-target="${targetId}"]`);
+            if (navBtn) setActiveMainTab(navBtn);
         });
     });
 
@@ -299,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (event) => {
         if (!event.altKey) return;
-        const keys = ['1', '2', '3', '4', '5'];
+        const keys = ['1', '2', '3', '4', '5', '6'];
         const index = keys.indexOf(event.key);
         if (index === -1) return;
 
