@@ -268,7 +268,8 @@ function navigateFromHash() {
         financas: 'view-financas',
         filantropia: 'view-filantropia',
         bens: 'view-bens',
-        experiencias: 'view-experiencias'
+        experiencias: 'view-experiencias',
+        circulo: 'view-circulo'
     };
 
     const targetId = sectionMap[hash];
@@ -449,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (event) => {
         if (!event.altKey) return;
-        const keys = ['1', '2', '3', '4', '5', '6'];
+        const keys = ['1', '2', '3', '4', '5', '6', '7'];
         const index = keys.indexOf(event.key);
         if (index === -1) return;
 
