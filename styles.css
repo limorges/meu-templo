@@ -668,6 +668,12 @@ body {
     --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
+[data-theme="dark"] .bg-violet-50,
+[data-theme="dark"] .bg-violet-50\/50,
+[data-theme="dark"] .bg-violet-50\/60 {
+    background-color: rgba(76, 29, 149, 0.4) !important;
+}
+
 [data-theme="dark"] .to-purple-50 {
     --tw-gradient-to: rgba(88, 28, 135, 0.4) var(--tw-gradient-to-position);
 }
@@ -698,8 +704,46 @@ body {
     --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
+[data-theme="dark"] .from-stone-100 {
+    --tw-gradient-from: #1E293B var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(30 41 59 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+[data-theme="dark"] .via-amber-50 {
+    --tw-gradient-stops: var(--tw-gradient-from), rgba(120, 53, 15, 0.35) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+[data-theme="dark"] .via-stone-50 {
+    --tw-gradient-stops: var(--tw-gradient-from), #243447 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+[data-theme="dark"] .from-sky-50 {
+    --tw-gradient-from: rgba(12, 74, 110, 0.5) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(12 74 110 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+[data-theme="dark"] .to-sky-50 {
+    --tw-gradient-to: rgba(12, 74, 110, 0.45) var(--tw-gradient-to-position);
+}
+
 [data-theme="dark"] .to-indigo-50 {
-    --tw-gradient-to: rgba(49, 46, 129, 0.4) var(--tw-gradient-to-position);
+    --tw-gradient-to: rgba(49, 46, 129, 0.45) var(--tw-gradient-to-position);
+}
+
+[data-theme="dark"] .border-stone-200,
+[data-theme="dark"] .border-stone-200\/80 {
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+[data-theme="dark"] .border-sky-100,
+[data-theme="dark"] .border-sky-100\/80 {
+    border-color: rgba(125, 211, 252, 0.25) !important;
+}
+
+[data-theme="dark"] .border-amber-100\/80 {
+    border-color: rgba(251, 191, 36, 0.25) !important;
 }
 
 [data-theme="dark"] .border-violet-100 {
