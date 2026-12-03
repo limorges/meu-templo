@@ -1,0 +1,43 @@
+{
+  "updated": "2026-11-03",
+  "blocks": [
+    {
+      "id": "brasil-integral",
+      "title": "Brasil Integral",
+      "blurb": "Conheço as 27 capitais do Brasil: riqueza cultural, gastronomia e belezas naturais.",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=500&q=80",
+        "alt": "Paisagem urbana brasileira"
+      },
+      "stat": {
+        "value": "27",
+        "label": "Capitais",
+        "ring": "border-emerald-600",
+        "valueClass": "text-emerald-600"
+      },
+      "badge": {
+        "text": "✔️ Conheço Todas as Capitais",
+        "class": "bg-emerald-50 text-emerald-700 border-emerald-200"
+      }
+    },
+    {
+      "id": "presenca-global",
+      "title": "Presença Global",
+      "blurb": "Estive nos 6 continentes do mundo: climas, marcos históricos e memórias permanentes.",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=500&q=80",
+        "alt": "Mapa-múndi estilizado"
+      },
+      "stat": {
+        "value": "6",
+        "label": "Continentes",
+        "ring": "border-brand-primary",
+        "valueClass": "text-brand-primary"
+      },
+      "badge": {
+        "text": "🌍 Conheço Todos os Continentes",
+        "class": "bg-blue-50 text-brand-primary border-blue-200"
+      }
+    }
+  ]
+}

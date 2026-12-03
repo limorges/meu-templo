@@ -1,0 +1,321 @@
+{
+  "updated": "2026-11-03",
+  "currency": "BRL",
+  "note": "Preços estimados de entrada típica da categoria — ajustar ao conquistar ou cotar de verdade. Marcos usam o patrimônio real; consumo no Stock US é só sugestão.",
+  "marcos": [
+    {
+      "id": "liquidez-100k-brl",
+      "title": "R$ 100.000",
+      "amount": 100000,
+      "currency": "BRL",
+      "blurb": "Patrimônio real em reais — marco de liquidez para objetivos maiores."
+    },
+    {
+      "id": "liquidez-100k-usd",
+      "title": "US$ 100.000",
+      "amount": 100000,
+      "currency": "USD",
+      "blurb": "Patrimônio real em dólar — marco de liquidez para objetivos maiores."
+    }
+  ],
+  "faixas": [
+    {
+      "id": 1,
+      "label": "Faixa 1 · Entra já",
+      "title": "O dia muda, a entrada é simples",
+      "blurb": "Primeiro o que pede menos esforço e devolve mais ao dia."
+    },
+    {
+      "id": 2,
+      "label": "Faixa 2 · Em seguida",
+      "title": "Impacto alto, esforço médio",
+      "blurb": "Ainda mudam o ofício ou a casa inteira. Pedem mais capital ou instalação."
+    },
+    {
+      "id": 3,
+      "label": "Faixa 3 · Depois",
+      "title": "Prazer pontual",
+      "blurb": "Esforço baixo, mas o impacto não é de todo dia. Entram quando o essencial já está no lugar."
+    },
+    {
+      "id": 4,
+      "label": "Faixa 4 · Por último",
+      "title": "Capital pesado",
+      "blurb": "O impacto pode ser grande. O esforço — preço, espera, logística — empurra estes para o fim da fila."
+    }
+  ],
+  "items": [
+    {
+      "id": "melhorar-tr4",
+      "rank": 1,
+      "faixa": 1,
+      "title": "Melhorar TR4",
+      "tag": "Frota · Fim do mês",
+      "description": "O Pajero TR4 que já está comigo — 2007, preta, automática. O que ainda entra:",
+      "checklist": [
+        "Multimídia",
+        "Vidro frontal",
+        "Paralamas lateral",
+        "Bancos",
+        "Escapamento",
+        "Snorkel OGZ e filtro esportivo inbox",
+        "Remap stage 2 — Strike Brasil ou SFI Chips",
+        "Parachoque dianteiro de aço",
+        "Guincho com cabo de Kevlar",
+        "Parachoque traseiro de aço, ou câmera",
+        "Line-X, 15 mil"
+      ],
+      "price_brl": 45000,
+      "status": "open"
+    },
+    {
+      "id": "regularizar-convivencia-jose",
+      "rank": 2,
+      "faixa": 1,
+      "title": "Regularizar convivência José",
+      "tag": "Filho",
+      "description": "A convivência com José Marchesini Borges, em ordem.",
+      "price_brl": 8000,
+      "status": "open"
+    },
+    {
+      "id": "processo-juridico-cnpj",
+      "rank": 3,
+      "faixa": 1,
+      "title": "Processo jurídico pra CNPJ",
+      "tag": "Conta · Jurídico",
+      "description": "Abrir e regularizar o CNPJ. Desbloquear a Amazon entra neste processo — a conta a operar de novo.",
+      "checklist": [
+        "Desbloquear Amazon"
+      ],
+      "price_brl": 4500,
+      "status": "open"
+    },
+    {
+      "id": "cafe-colombiano",
+      "rank": 4,
+      "faixa": 1,
+      "title": "Café colombiano de altitude",
+      "tag": "Esforço mínimo · Todo dia",
+      "description": "San Alberto, Devoción, Amor Perfecto. Compra recorrente, sem instalação. O ritual da manhã e a clareza do dia.",
+      "price_brl": 180,
+      "status": "open"
+    },
+    {
+      "id": "lava-loucas-samsung",
+      "rank": 5,
+      "faixa": 1,
+      "title": "Lava-louças Samsung 14 serviços",
+      "tag": "Esforço baixo · Tempo devolvido",
+      "description": "Cada refeição devolve as mãos. Uma compra, uma ligação, silêncio na cozinha.",
+      "have": "Samsung 10 serviços — alvo 14",
+      "price_brl": 4500,
+      "status": "open",
+      "bens": true
+    },
+    {
+      "id": "lava-seca-lg",
+      "rank": 6,
+      "faixa": 1,
+      "title": "Lava e Seca LG Vivace VC4",
+      "tag": "Esforço baixo · Tempo devolvido",
+      "description": "11 kg e 13 kg. A roupa fecha o ciclo sozinha — horas da semana voltam para o lar.",
+      "price_brl": 5500,
+      "status": "open",
+      "bens": true
+    },
+    {
+      "id": "roborock-saros-20x",
+      "rank": 7,
+      "faixa": 1,
+      "title": "Roborock Saros 20X",
+      "tag": "Esforço baixo · Tempo devolvido",
+      "description": "O chão deixa de pedir atenção. Opera nos bastidores, com drenagem automática.",
+      "price_brl": 15000,
+      "status": "open"
+    },
+    {
+      "id": "cutelaria-japonesa",
+      "rank": 8,
+      "faixa": 1,
+      "title": "Cutelaria japonesa",
+      "tag": "Esforço baixo · Uso diário",
+      "description": "Shun, Miyabi, Global, Masamoto, Tojiro. Compra única. A mesa ganha precisão para sempre.",
+      "price_brl": 2500,
+      "status": "open"
+    },
+    {
+      "id": "assinatura-olfativa",
+      "rank": 9,
+      "faixa": 1,
+      "title": "Assinatura olfativa francesa",
+      "tag": "Esforço baixo · Presença diária",
+      "description": "Chanel, Dior, Hermès, YSL, Guerlain. Um frasco cobre meses. O encontro muda antes da palavra.",
+      "price_brl": 900,
+      "status": "open"
+    },
+    {
+      "id": "couro-calcado-italiano",
+      "rank": 10,
+      "faixa": 1,
+      "title": "Couro e calçado italiano",
+      "tag": "Esforço baixo · Uso diário",
+      "description": "Bottega Veneta, Ferragamo, Tod’s, Santoni, Berluti. O que o corpo veste todos os dias.",
+      "price_brl": 4500,
+      "status": "open"
+    },
+    {
+      "id": "monitor-dell-u4025qw",
+      "rank": 11,
+      "faixa": 2,
+      "title": "Monitor Dell UltraSharp 40 U4025QW",
+      "tag": "Esforço médio · Ofício",
+      "description": "5K2K a 120 Hz, uma tela para a jornada. O trabalho deixa de se fragmentar.",
+      "price_brl": 18000,
+      "status": "open",
+      "bens": true
+    },
+    {
+      "id": "geladeira-electrolux-im8s",
+      "rank": 12,
+      "faixa": 2,
+      "title": "Geladeira Electrolux IM8S / IM8IS",
+      "tag": "Esforço médio · Todo dia",
+      "description": "O alimento da casa, silencioso, painelável na marcenaria. Uso permanente.",
+      "price_brl": 12000,
+      "status": "open",
+      "bens": true
+    },
+    {
+      "id": "audio-hifi-japones",
+      "rank": 13,
+      "faixa": 2,
+      "title": "Áudio hi-fi japonês",
+      "tag": "Esforço médio · Atmosfera",
+      "description": "Accuphase, Luxman, Technics, Stax, Denon. A música do santuário. Pede escolha e fica.",
+      "price_brl": 25000,
+      "status": "open"
+    },
+    {
+      "id": "macbook-pro-max",
+      "rank": 14,
+      "faixa": 2,
+      "title": "MacBook Pro Max",
+      "tag": "Esforço médio · Ofício",
+      "description": "A ferramenta do trabalho. Capital maior que o monitor; o rendimento do dia depende dele.",
+      "price_brl": 35000,
+      "status": "open",
+      "bens": true
+    },
+    {
+      "id": "chocolate-belga",
+      "rank": 15,
+      "faixa": 3,
+      "title": "Chocolate belga",
+      "tag": "Esforço mínimo · Ocasião",
+      "description": "Pierre Marcolini, Neuhaus, Godiva, Leonidas. Prazer de mesa, sem infraestrutura.",
+      "price_brl": 250,
+      "status": "open"
+    },
+    {
+      "id": "cerveja-abadia",
+      "rank": 16,
+      "faixa": 3,
+      "title": "Cerveja de abadia",
+      "tag": "Esforço mínimo · Ocasião",
+      "description": "Westvleteren, Chimay, Orval, Rochefort, Duvel. Tradição belga, consumo pontual.",
+      "price_brl": 200,
+      "status": "open"
+    },
+    {
+      "id": "tequila-mezcal",
+      "rank": 17,
+      "faixa": 3,
+      "title": "Tequila e mezcal",
+      "tag": "Esforço baixo · Ocasião",
+      "description": "Fortaleza, Don Julio, Clase Azul, Del Maguey, Montelobos.",
+      "price_brl": 800,
+      "status": "open"
+    },
+    {
+      "id": "whisky-escoces",
+      "rank": 18,
+      "faixa": 3,
+      "title": "Whisky escocês",
+      "tag": "Esforço baixo · Ocasião",
+      "description": "Macallan, Lagavulin, Laphroaig, Glenfiddich, Talisker. Garrafa certa, momento certo.",
+      "price_brl": 2500,
+      "status": "open"
+    },
+    {
+      "id": "charuto-cubano",
+      "rank": 19,
+      "faixa": 3,
+      "title": "Charuto cubano",
+      "tag": "Esforço baixo · Ocasião",
+      "description": "Cohiba, Montecristo, Partagás, Romeo y Julieta, Hoyo. Pede guarda; o uso é raro e deliberado.",
+      "price_brl": 1500,
+      "status": "open"
+    },
+    {
+      "id": "tapete-persa",
+      "rank": 20,
+      "faixa": 4,
+      "title": "Tapete persa",
+      "tag": "Esforço alto · Ambiente",
+      "description": "Seirafian, Tabriz, Qom, Kashan. Uma peça que dura gerações. A decisão e o preço pesam mais do que o uso diário.",
+      "price_brl": 40000,
+      "status": "open"
+    },
+    {
+      "id": "vinho-de-guarda",
+      "rank": 21,
+      "faixa": 4,
+      "title": "Vinho de guarda",
+      "tag": "Esforço alto · Espera",
+      "description": "Romanée-Conti, Margaux, Lafite, Pétrus. Capital parado e adega. O prazer chega anos depois.",
+      "price_brl": 50000,
+      "status": "open"
+    },
+    {
+      "id": "troller-tx4",
+      "rank": 22,
+      "faixa": 4,
+      "title": "Troller TX4",
+      "tag": "Esforço médio · Terreno",
+      "description": "Força para qualquer chão. Menos capital que o resto da frota pesada; uso menos diário que a BMW X5.",
+      "price_brl": 250000,
+      "status": "open"
+    },
+    {
+      "id": "relogio-suico",
+      "rank": 23,
+      "faixa": 4,
+      "title": "Relógio suíço",
+      "tag": "Esforço alto · Signo",
+      "description": "Patek Philippe, Audemars Piguet, Rolex, Jaeger-LeCoultre, Omega. Uso diário, capital desproporcional ao que muda a vida.",
+      "price_brl": 80000,
+      "status": "open"
+    },
+    {
+      "id": "bmw-x5-xdrive50e",
+      "rank": 24,
+      "faixa": 4,
+      "title": "BMW X5 xDrive50e M Sport",
+      "tag": "Esforço alto · Presença",
+      "description": "SUV híbrido plug-in M Sport. Performance, conforto e eficiência — o dia a dia premium da frota.",
+      "price_brl": 580000,
+      "status": "open"
+    },
+    {
+      "id": "g63-brabus",
+      "rank": 25,
+      "faixa": 4,
+      "title": "Mercedes G63 Brabus",
+      "tag": "Esforço máximo · Ápice",
+      "description": "O topo da frota. O maior capital por unidade de vida mudada — por isso fecha a lista.",
+      "price_brl": 3300000,
+      "status": "open"
+    }
+  ]
+}

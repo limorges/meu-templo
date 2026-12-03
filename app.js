@@ -1,10 +1,40 @@
 const garageData = [
-    { name: 'Honda XRE 300', year: '2016-2018', color: 'Preta', type: 'Moto Urbana', category: 'Moto', owner: 'Minha', value: 5000, description: 'Liberdade e agilidade diária.' },
-    { name: 'Mitsubishi Pajero TR4 Aut.', year: '2007', color: 'Preto', type: 'SUV', category: 'Off-Road Prático', owner: 'Minha', value: 10000, description: 'Robustez urbana e para trilhas.' },
-    { name: 'Troller TX4', year: '2021', color: 'N/A', type: 'Jipe', category: 'Off-Road Puro', owner: 'Minha', value: 45000, description: 'Força bruta e capacidade para qualquer terreno.' },
-    { name: 'Dodge RAM', year: '2026', color: 'Preta', type: 'Picape Premium', category: 'Picape Premium', owner: 'Dela', value: 80000, description: 'Conforto, potência e luxo.' },
-    { name: 'BYD Leopard 5', year: '2026', color: 'Preto', type: 'Híbrido Off-Road', category: 'Híbrido Moderno', owner: 'Minha', value: 90000, description: 'Engenharia híbrida off-road, impetuosidade e tecnologia.' },
-    { name: 'Mercedes G63 Brabus V8', year: '2026', color: 'Cinza Metálico', type: 'Super SUV Elite', category: 'Super SUV Elite', owner: 'Minha', value: 600000, description: 'O ápice do refinamento automotivo e potência.' }
+    {
+        name: 'Troller TX4',
+        year: '2021',
+        color: 'N/A',
+        type: 'Jipe',
+        category: 'Off-Road Puro',
+        owner: 'Minha',
+        value: 45000,
+        description: 'Força bruta e capacidade para qualquer terreno.',
+        image: 'https://images.unsplash.com/photo-1624092229581-31b9686d70e0?auto=format&fit=crop&w=800&q=80',
+        imageAlt: 'Jipe off-road em estrada de terra'
+    },
+    {
+        name: 'BMW X5 xDrive50e M Sport',
+        year: '2026',
+        color: 'Preto Safira',
+        type: 'SUV Híbrido Plug-in',
+        category: 'SUV Premium',
+        owner: 'Minha',
+        value: 105000,
+        description: 'Performance M Sport com eficiência plug-in — presença, conforto e tecnologia.',
+        image: 'https://images.unsplash.com/photo-1653227230187-93bcb9a9a8ca?auto=format&fit=crop&w=800&q=80',
+        imageAlt: 'BMW X5 preta'
+    },
+    {
+        name: 'Mercedes G63 Brabus V8',
+        year: '2026',
+        color: 'Cinza Metálico',
+        type: 'Super SUV Elite',
+        category: 'Super SUV Elite',
+        owner: 'Minha',
+        value: 600000,
+        description: 'O ápice do refinamento automotivo e potência.',
+        image: 'https://images.unsplash.com/photo-1617060572121-d867f8d8110f?auto=format&fit=crop&w=800&q=80',
+        imageAlt: 'Mercedes-Benz G 63 cinza metálico'
+    }
 ];
 
 const financeData = {
@@ -410,6 +440,387 @@ function formatCompactUSD(value) {
     return formatUSD(value);
 }
 
+function formatBRL(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number < 0) return '—';
+    return number.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        maximumFractionDigits: number >= 1000 ? 0 : 2
+    });
+}
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function badgeClassForFaixa(faixa) {
+    if (faixa === 1 || faixa === 2) {
+        return 'bg-brand-primary text-white';
+    }
+    if (faixa === 3) {
+        return 'bg-slate-700 text-white';
+    }
+    return 'bg-slate-400 text-white';
+}
+
+let objetivosData = null;
+let temploWritable = false;
+
+function tagClassForFaixa(faixa) {
+    if (faixa === 1 || faixa === 2) {
+        return 'text-brand-accent';
+    }
+    return 'text-slate-500';
+}
+
+function todayIso() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function objetivoActionsHtml(item) {
+    if (!temploWritable) return '';
+    const done = String(item.status || 'open').toLowerCase() === 'done';
+    if (done) {
+        return `
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="objetivo-action text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-slate-200 text-brand-primary hover:bg-slate-50" data-action="reabrir" data-objetivo-id="${escapeHtml(item.id)}">Reabrir</button>
+            </div>
+        `;
+    }
+    return `
+        <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" class="objetivo-action text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-800 hover:bg-emerald-50" data-action="presente" data-objetivo-id="${escapeHtml(item.id)}">Presente</button>
+            <button type="button" class="objetivo-action text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-slate-200 text-brand-primary hover:bg-slate-50" data-action="have" data-objetivo-id="${escapeHtml(item.id)}">Já tenho</button>
+        </div>
+    `;
+}
+
+function renderObjetivoCard(item) {
+    const done = String(item.status || 'open').toLowerCase() === 'done';
+    const faixa = Number(item.faixa) || 1;
+    const have = String(item.have || '').trim();
+    const checklist = Array.isArray(item.checklist) ? item.checklist : [];
+    const checklistHtml = checklist.length
+        ? `<ul class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-brand-text leading-snug">${
+            checklist.map((entry) => (
+                `<li class="flex gap-2"><span class="text-brand-accent" aria-hidden="true">·</span><span>${escapeHtml(entry)}</span></li>`
+            )).join('')
+        }</ul>`
+        : '';
+    const haveHtml = !done && have
+        ? `<p class="mt-2 text-sm text-brand-text leading-snug"><span class="font-semibold text-brand-primary">Já tenho:</span> ${escapeHtml(have)}</p>`
+        : '';
+    const statusLabel = done
+        ? '<span class="ml-2 text-xs font-bold uppercase tracking-wider text-emerald-800">Presente</span>'
+        : '<span class="ml-2 text-xs font-normal text-brand-text-light">estimado</span>';
+    const borderClass = done ? 'border-emerald-100' : 'border-slate-100';
+    return `
+        <li class="bg-white p-5 rounded-xl border ${borderClass} shadow-sm flex gap-4" data-objetivo-id="${escapeHtml(item.id)}">
+            <span class="flex-shrink-0 w-10 h-10 rounded-full ${badgeClassForFaixa(faixa)} text-sm font-bold flex items-center justify-center">${escapeHtml(item.rank)}</span>
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                    <h4 class="font-serif font-bold text-lg text-brand-primary">${escapeHtml(item.title)}</h4>
+                    <p class="text-[10px] font-bold uppercase tracking-wider ${tagClassForFaixa(faixa)} shrink-0">${escapeHtml(item.tag || '')}</p>
+                </div>
+                <p class="text-sm text-brand-text-light mt-1 leading-relaxed">${escapeHtml(item.description || '')}</p>
+                ${checklistHtml}
+                ${haveHtml}
+                <p class="mt-3 text-sm font-semibold text-brand-primary">
+                    ~${formatBRL(item.price_brl)}
+                    ${statusLabel}
+                </p>
+                ${objetivoActionsHtml(item)}
+            </div>
+        </li>
+    `;
+}
+
+function formatMarcoAmount(marco) {
+    const amount = Number(marco.amount);
+    const currency = String(marco.currency || 'BRL').toUpperCase();
+    if (!Number.isFinite(amount) || amount <= 0) return '—';
+    if (currency === 'USD') {
+        return amount.toLocaleString('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0
+        });
+    }
+    return formatBRL(amount);
+}
+
+function renderMarcosFromData(data) {
+    const root = document.getElementById('marcos-list');
+    if (!root) return;
+    const marcos = Array.isArray(data.marcos) ? data.marcos : [];
+    if (!marcos.length) {
+        root.innerHTML = '';
+        return;
+    }
+    root.innerHTML = `
+        <div class="border-b border-slate-100 pb-4 mb-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Marcos de liquidez</span>
+            <h3 class="text-2xl font-serif font-bold text-brand-primary mt-1">Patrimônio real</h3>
+            <p class="text-sm text-brand-text-light mt-1">O Stock US sugere um consumo leve do lucro do dia; o progresso destes marcos usa o montante real do patrimônio.</p>
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-4">
+            ${marcos.map((marco) => `
+                <li class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-brand-accent">${escapeHtml(String(marco.currency || 'BRL'))}</p>
+                    <h4 class="font-serif font-bold text-lg text-brand-primary mt-1">${escapeHtml(marco.title || '')}</h4>
+                    <p class="text-sm font-semibold text-brand-primary mt-2">${escapeHtml(formatMarcoAmount(marco))}</p>
+                    <p class="text-sm text-brand-text-light mt-2 leading-relaxed">${escapeHtml(marco.blurb || '')}</p>
+                </li>
+            `).join('')}
+        </ul>
+    `;
+}
+
+function renderObjetivosFromData(data) {
+    const root = document.getElementById('objetivos-list');
+    if (!root) return;
+    objetivosData = data;
+
+    renderMarcosFromData(data);
+
+    const faixas = Array.isArray(data.faixas) ? data.faixas : [];
+    const items = Array.isArray(data.items) ? data.items.slice() : [];
+    items.sort((a, b) => (Number(a.rank) || 0) - (Number(b.rank) || 0));
+
+    if (!items.length) {
+        root.innerHTML = '<p class="text-sm text-brand-text-light">Nenhum objetivo em objetivos.json.</p>';
+        renderBensFromObjetivos(data);
+        return;
+    }
+
+    const byFaixa = new Map();
+    items.forEach((item) => {
+        const key = Number(item.faixa) || 1;
+        if (!byFaixa.has(key)) byFaixa.set(key, []);
+        byFaixa.get(key).push(item);
+    });
+
+    const metaById = new Map(faixas.map((faixa) => [Number(faixa.id), faixa]));
+    const order = [...byFaixa.keys()].sort((a, b) => a - b);
+
+    root.innerHTML = order.map((faixaId) => {
+        const meta = metaById.get(faixaId) || {};
+        const group = byFaixa.get(faixaId) || [];
+        const start = Number(group[0]?.rank) || 1;
+        const blurb = meta.blurb
+            ? `<p class="text-sm text-brand-text-light mt-1">${escapeHtml(meta.blurb)}</p>`
+            : '';
+        return `
+            <div>
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">${escapeHtml(meta.label || `Faixa ${faixaId}`)}</span>
+                    <h3 class="text-2xl font-serif font-bold text-brand-primary mt-1">${escapeHtml(meta.title || '')}</h3>
+                    ${blurb}
+                </div>
+                <ol class="space-y-3" ${start > 1 ? `start="${start}"` : ''}>
+                    ${group.map(renderObjetivoCard).join('')}
+                </ol>
+            </div>
+        `;
+    }).join('');
+
+    root.querySelectorAll('.objetivo-action').forEach((button) => {
+        button.addEventListener('click', onObjetivoAction);
+    });
+    renderBensFromObjetivos(data);
+}
+
+async function probeTemploWritable() {
+    try {
+        const response = await fetch('/api/health', { cache: 'no-store' });
+        if (!response.ok) return false;
+        const data = await response.json();
+        return Boolean(data && data.ok && data.writable);
+    } catch (_error) {
+        return false;
+    }
+}
+
+async function patchObjetivo(itemId, body) {
+    const response = await fetch(`/api/objetivos/${encodeURIComponent(itemId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok) {
+        throw new Error(data.message || `HTTP ${response.status}`);
+    }
+    return data.item;
+}
+
+async function onObjetivoAction(event) {
+    const button = event.currentTarget;
+    const action = button.getAttribute('data-action');
+    const itemId = button.getAttribute('data-objetivo-id');
+    if (!action || !itemId || !temploWritable) return;
+
+    let body = null;
+    if (action === 'presente') {
+        body = { status: 'done', done_at: todayIso() };
+    } else if (action === 'reabrir') {
+        body = { status: 'open' };
+    } else if (action === 'have') {
+        const current = Array.isArray(objetivosData?.items)
+            ? objetivosData.items.find((row) => row.id === itemId)
+            : null;
+        const next = window.prompt('O que já existe no mundo material?', String(current?.have || ''));
+        if (next === null) return;
+        body = { have: next.trim() };
+    } else {
+        return;
+    }
+
+    button.disabled = true;
+    try {
+        const item = await patchObjetivo(itemId, body);
+        if (objetivosData && Array.isArray(objetivosData.items)) {
+            const index = objetivosData.items.findIndex((row) => row.id === itemId);
+            if (index >= 0) {
+                objetivosData.items[index] = { ...objetivosData.items[index], ...item };
+            }
+            renderObjetivosFromData(objetivosData);
+        } else {
+            await loadObjetivos();
+        }
+    } catch (error) {
+        console.error('patch objetivo', error);
+        window.alert(`Não foi possível gravar: ${error.message || error}`);
+        button.disabled = false;
+    }
+}
+
+async function loadObjetivos() {
+    const root = document.getElementById('objetivos-list');
+    if (!root) return;
+    try {
+        temploWritable = await probeTemploWritable();
+        const response = await fetch(`objetivos.json?v=${Date.now()}`);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        renderObjetivosFromData(data);
+    } catch (error) {
+        console.error('objetivos.json', error);
+        root.innerHTML = '<p class="text-sm text-red-700">Não foi possível carregar objetivos.json.</p>';
+    }
+}
+
+function bensRoomLabel(item) {
+    const tag = String(item.tag || '').toLowerCase();
+    const title = String(item.title || '').toLowerCase();
+    if (title.includes('lava-louças') || title.includes('geladeira')) return 'Cozinha';
+    if (title.includes('lava e seca') || title.includes('lavanderia')) return 'Lavanderia';
+    if (tag.includes('ofício') || title.includes('monitor') || title.includes('macbook')) return 'Ofício';
+    return item.tag || 'Lar';
+}
+
+function renderBensFromObjetivos(data) {
+    const root = document.getElementById('bens-lar-oficio');
+    if (!root) return;
+    const items = Array.isArray(data?.items) ? data.items : [];
+    const visible = items
+        .filter((item) => item && item.bens === true)
+        .filter((item) => {
+            const done = String(item.status || 'open').toLowerCase() === 'done';
+            const have = String(item.have || '').trim();
+            return done || Boolean(have);
+        })
+        .sort((a, b) => (Number(a.rank) || 0) - (Number(b.rank) || 0));
+
+    if (!visible.length) {
+        root.innerHTML = '<p class="text-sm text-brand-text-light md:col-span-2 xl:col-span-3">Nenhum bem de lar/ofício marcado como presente ou “já tenho” ainda.</p>';
+        return;
+    }
+
+    root.innerHTML = visible.map((item) => {
+        const done = String(item.status || 'open').toLowerCase() === 'done';
+        const have = String(item.have || '').trim();
+        const room = bensRoomLabel(item);
+        const title = done ? item.title : have;
+        const body = done
+            ? (item.description || '')
+            : `Alvo: ${item.title}`;
+        const badge = done
+            ? '<span class="ml-2 text-[10px] font-bold uppercase tracking-wider text-emerald-800">Presente</span>'
+            : '<span class="ml-2 text-[10px] font-bold uppercase tracking-wider text-brand-accent">Já tenho</span>';
+        return `
+            <article class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm card-hover transition duration-300" data-objetivo-id="${escapeHtml(item.id)}">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-accent">${escapeHtml(room)}</span>
+                <h4 class="font-serif font-bold text-lg text-brand-primary mt-1">${escapeHtml(title)}${badge}</h4>
+                <p class="text-xs text-brand-text-light mt-2 leading-relaxed">${escapeHtml(body)}</p>
+            </article>
+        `;
+    }).join('');
+}
+
+function renderExperienciaBlock(block) {
+    const image = block.image || {};
+    const stat = block.stat || {};
+    const badge = block.badge || {};
+    return `
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-center flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-bold mb-2">${escapeHtml(block.title || '')}</h3>
+                <p class="text-sm text-brand-text-light mb-6">${escapeHtml(block.blurb || '')}</p>
+                <div class="h-40 rounded-xl overflow-hidden relative mb-6">
+                    <img src="${escapeHtml(image.src || '')}" alt="${escapeHtml(image.alt || '')}" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <div class="relative w-40 h-40 mx-auto bg-slate-100 rounded-full flex items-center justify-center border-8 ${escapeHtml(stat.ring || 'border-brand-primary')} mb-6">
+                    <div class="text-center">
+                        <span class="text-4xl font-bold ${escapeHtml(stat.valueClass || 'text-brand-primary')} block">${escapeHtml(stat.value || '')}</span>
+                        <span class="text-xs text-slate-500 uppercase">${escapeHtml(stat.label || '')}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full py-2.5 rounded-full font-semibold text-center select-none border ${escapeHtml(badge.class || 'bg-slate-50 text-brand-primary border-slate-200')}">
+                ${escapeHtml(badge.text || '')}
+            </div>
+        </div>
+    `;
+}
+
+function renderExperienciasFromData(data) {
+    const root = document.getElementById('experiencias-root');
+    if (!root) return;
+    const blocks = Array.isArray(data?.blocks) ? data.blocks : [];
+    if (!blocks.length) {
+        root.innerHTML = '<p class="text-sm text-brand-text-light md:col-span-2">Nenhuma experiência em experiencias.json.</p>';
+        return;
+    }
+    root.innerHTML = blocks.map(renderExperienciaBlock).join('');
+}
+
+async function loadExperiencias() {
+    const root = document.getElementById('experiencias-root');
+    if (!root) return;
+    try {
+        const response = await fetch(`experiencias.json?v=${Date.now()}`);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        renderExperienciasFromData(await response.json());
+    } catch (error) {
+        console.error('experiencias.json', error);
+        root.innerHTML = '<p class="text-sm text-red-700 md:col-span-2">Não foi possível carregar experiencias.json.</p>';
+    }
+}
+
 function calculateAge(birthDate) {
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
@@ -427,7 +838,7 @@ function getGarageTotal() {
 function getBorderColor(item) {
     if (item.owner === 'Dela') return '#111827';
     if (item.name.includes('Mercedes')) return '#4B5563';
-    if (item.name.includes('BYD')) return '#3B82F6';
+    if (item.name.includes('BMW')) return '#1C69D4';
     return '#64748B';
 }
 
@@ -440,22 +851,27 @@ function renderGarage() {
     garageData.forEach(item => {
         const card = document.createElement('article');
         const isHers = item.owner === 'Dela';
-        card.className = `rounded-xl p-6 shadow-sm border border-slate-200 border-l-4 card-hover flex flex-col justify-between ${isHers ? 'bg-slate-50/70 border-slate-300' : 'bg-white'}`;
+        card.className = `rounded-xl overflow-hidden shadow-sm border border-slate-200 border-l-4 card-hover flex flex-col ${isHers ? 'bg-slate-50/70 border-slate-300' : 'bg-white'}`;
         card.style.borderLeftColor = getBorderColor(item);
 
         card.innerHTML = `
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-wide text-brand-accent">${item.category}</span>
-                <div class="flex justify-between items-start gap-2 mb-2 mt-1">
-                    <h4 class="font-bold text-lg leading-tight flex items-center gap-1.5 flex-wrap">
-                        ${item.name}
-                        ${isHers ? '<span class="text-[10px] bg-slate-900 text-white font-bold px-1.5 py-0.5 rounded-full uppercase">Dela</span>' : ''}
-                    </h4>
-                    <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-600 shrink-0">${item.year}</span>
+            <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.imageAlt || item.name)}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-1">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wide text-brand-accent">${escapeHtml(item.category)}</span>
+                    <div class="flex justify-between items-start gap-2 mb-2 mt-1">
+                        <h4 class="font-bold text-lg leading-tight flex items-center gap-1.5 flex-wrap">
+                            ${escapeHtml(item.name)}
+                            ${isHers ? '<span class="text-[10px] bg-slate-900 text-white font-bold px-1.5 py-0.5 rounded-full uppercase">Dela</span>' : ''}
+                        </h4>
+                        <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-600 shrink-0">${escapeHtml(item.year)}</span>
+                    </div>
+                    <p class="text-sm text-brand-text-light mb-1">${escapeHtml(item.type)}</p>
+                    <p class="text-xs text-brand-text-light mb-2">${escapeHtml(item.description)}</p>
+                    <p class="text-xs text-brand-text-light">Cor: ${escapeHtml(item.color)}</p>
                 </div>
-                <p class="text-sm text-brand-text-light mb-1">${item.type}</p>
-                <p class="text-xs text-brand-text-light mb-2">${item.description}</p>
-                <p class="text-xs text-brand-text-light">Cor: ${item.color}</p>
                 <p class="text-sm font-bold text-brand-primary mt-3">${formatUSD(item.value)}</p>
             </div>
         `;
@@ -627,6 +1043,7 @@ function activateIdentitySub(subtarget) {
 function navigateFromHash() {
     const hash = window.location.hash.replace('#', '');
     const sectionMap = {
+        objetivos: 'view-objetivos',
         identidade: 'view-identidade',
         relacionamento: 'view-relacionamento',
         financas: 'view-financas',
@@ -780,6 +1197,8 @@ function setupBackToTop() {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderGarage();
+    loadObjetivos();
+    loadExperiencias();
     updateDynamicContent();
     setupThemeToggle();
     setupBackToTop();
@@ -817,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (event) => {
         if (!event.altKey) return;
-        const keys = ['1', '2', '3', '4', '5', '6', '7'];
+        const keys = ['1', '2', '3', '4', '5', '6', '7', '8'];
         const index = keys.indexOf(event.key);
         if (index === -1) return;
 
