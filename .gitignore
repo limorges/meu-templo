@@ -3,3 +3,6 @@
 .env.*
 *.log
 .tmp-certidao/
+
+__pycache__/
+*.pyc
