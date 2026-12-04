@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /templo.html
+Disallow: /objetivos.json
+Disallow: /experiencias.json
+Sitemap: https://www.limorges.com/sitemap.xml

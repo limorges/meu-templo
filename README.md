@@ -4,7 +4,7 @@ Site público de **Limorges** e quadro pessoal de **Rafael Borges** (oculto).
 
 ## Produção
 
-**https://limorges.com** — home pública de inspiração (presença, clareza, corpo, fé).
+**https://www.limorges.com** — home pública da marca Limorges (conteúdo e orientação).
 
 Custom domain via GitHub Pages (`CNAME` → `limorges.com`). No registrador, aponta o DNS do domínio para o Pages da conta `limorges`.
 

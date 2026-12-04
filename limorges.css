@@ -106,10 +106,15 @@ a {
   display: inline;
 }
 
+.lg-nav-solid {
+  position: relative;
+  background: var(--lg-ink);
+}
+
 .lg-hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 78vh;
+  min-height: 78dvh;
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -266,7 +271,7 @@ a {
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--lg-muted);
-  max-width: 38ch;
+  max-width: 48ch;
 }
 
 .lg-pillars {
@@ -364,6 +369,18 @@ a {
   color: rgba(232, 239, 233, 0.45);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
+}
+
+.lg-footer a {
+  color: var(--lg-gold-soft);
+}
+
+.lg-legal p + p {
+  margin-top: 1rem;
+}
+
+.lg-legal a {
+  color: var(--lg-gold-soft);
 }
 
 @keyframes lg-rise {
