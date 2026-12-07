@@ -1,50 +1,38 @@
-# Limorges + O Meu Templo
+# Limorges
 
-Site público de **Limorges** e quadro pessoal de **Rafael Borges** (oculto).
+Site público da marca **Limorges** — conteúdo e orientação (presença, clareza, corpo e fé).
 
 ## Produção
 
-**https://www.limorges.com** — home pública da marca Limorges (conteúdo e orientação).
+**https://www.limorges.com** — publicado a partir da pasta `docs/` (GitHub Pages).
 
-Custom domain via GitHub Pages (`CNAME` → `limorges.com`). No registrador, aponta o DNS do domínio para o Pages da conta `limorges`.
+Custom domain: `CNAME` → `www.limorges.com`. HTTPS enforced no Pages.
 
-O Meu Templo **não** aparece na navegação pública. Em produção só abre com unlock local (5 cliques rápidos na palavra Limorges na home, que grava `localStorage` e abre `templo.html`).
+Arquivos em `docs/` são a superfície pública (home, serviços, privacidade, termos).
+O quadro pessoal local (`templo.html` e afins) fica na raiz do repositório para uso em localhost e **não** entra no site publicado.
 
-## Estrutura
+## Estrutura pública (`docs/`)
 
 | Arquivo | Função |
 |---------|--------|
-| `index.html` | Home pública Limorges |
-| `limorges.css` | Estilos da home pública |
-| `templo.html` | O Meu Templo (área pessoal, `noindex`) |
-| `styles.css` | Estilos do templo |
-| `app.js` | Dados dinâmicos do templo |
-| `objetivos.json` | Fila de bens/experiências |
-| `experiencias.json` | Blocos da secção Experiências |
-| `CNAME` | Domínio `limorges.com` |
-| `scripts/templo_server.py` | Servidor local com API de escrita |
-| `scripts/reorder_objetivos.py` | Reordena ranks/`price_brl` dos `open` **só sob pedido** |
+| `index.html` | Home Limorges |
+| `limorges.css` | Estilos |
+| `privacidade.html` | Privacidade |
+| `termos.html` | Termos de uso |
+| `robots.txt` / `sitemap.xml` | SEO |
+| `CNAME` | Domínio |
 
-## Desenvolvimento local (com gravação)
+## Desenvolvimento local
 
 ```bash
 python3 scripts/templo_server.py
 ```
 
-- Público: `http://127.0.0.1:8080/`
-- Templo: `http://127.0.0.1:8080/templo.html` (link “Meu Templo” visível automaticamente em localhost)
-
-Em localhost os cards de objetivos mostram Presente / Já tenho / Reabrir.
-
-## Reordenar fila
-
-```bash
-python3 scripts/reorder_objetivos.py cafe-colombiano lava-loucas-samsung ...
-python3 scripts/reorder_objetivos.py --prices cafe-colombiano=200
-```
+- Público: `http://127.0.0.1:8080/` (raiz) ou abra `docs/index.html`
+- Templo: só em localhost via `templo.html`
 
 ## Atualizar o site publicado
 
-1. Edite os arquivos neste repositório (ou grave via servidor local).
-2. Faça commit e push para `main`.
-3. O GitHub Pages republica automaticamente.
+1. Edite os arquivos em `docs/` (e sincronize `limorges.css` se mudar o design).
+2. Commit e push em `main`.
+3. GitHub Pages republica automaticamente a partir de `/docs`.

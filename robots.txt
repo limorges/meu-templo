@@ -3,4 +3,6 @@ Allow: /
 Disallow: /templo.html
 Disallow: /objetivos.json
 Disallow: /experiencias.json
+Disallow: /app.js
+Disallow: /styles.css
 Sitemap: https://www.limorges.com/sitemap.xml

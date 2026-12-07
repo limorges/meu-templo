@@ -1,0 +1,3 @@
+Contact: mailto:rafael@limorges.com
+Preferred-Languages: pt, en
+Canonical: https://www.limorges.com/.well-known/security.txt

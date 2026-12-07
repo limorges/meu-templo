@@ -8,4 +8,8 @@
     <loc>https://www.limorges.com/privacidade.html</loc>
     <changefreq>yearly</changefreq>
   </url>
+  <url>
+    <loc>https://www.limorges.com/termos.html</loc>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>
